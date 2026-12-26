@@ -27,7 +27,36 @@ const extras={
 '파스타':'올리브유,소금','면':'물,소금','덮밥':'밥,간장','토마토':'소금,후추','마파':'전분물,간장','양배추':'식용유,후추','닭고기':'식용유,후추','버섯':'소금,버터','샐러드':'올리브유,후추','빵':'버터,설탕','달걀':'소금,버터','우유':'설탕,바닐라'
 };
 function extraFor(name){for(const k in extras)if(name.includes(k))return extras[k].split(',');return ['식용유','소금','후추']}
-const recipes=raw.map((r,i)=>{let base=r.ings.map((x,j)=>({name:x,qty:j===0?'주재료':j===1?'적당량':j===2?'1/2개 또는 1큰술':'약간'}));extraFor(r.name).forEach(x=>{if(!base.some(y=>y.name===x))base.push({name:x,qty:'약간'})});return {...r,id:i+1,ings:base,time:r.time,servings:2,color:colors[i%colors.length],steps:makeSteps(r),tip:makeTip(r)}});
+
+const measure={
+'쌀':[180,'g'],'밥':[2,'공기'],'김치':[150,'g'],'된장':[1,'큰술'],'고추장':[1,'큰술'],'고춧가루':[1,'큰술'],'간장':[2,'큰술'],'국간장':[1,'큰술'],'굴소스':[1,'큰술'],'춘장':[2,'큰술'],'마파소스':[3,'큰술'],'쯔유':[2,'큰술'],'토마토소스':[200,'ml'],'토마토':[2,'개'],'토마토소스':[200,'ml'],
+'감자':[2,'개'],'고구마':[1,'개'],'가지':[1,'개'],'애호박':[0.5,'개'],'양파':[0.5,'개'],'당근':[0.5,'개'],'대파':[0.5,'대'],'마늘':[2,'쪽'],'시금치':[100,'g'],'콩나물':[150,'g'],'양배추':[100,'g'],'양상추':[80,'g'],'로메인':[100,'g'],'오이':[0.5,'개'],'무':[100,'g'],'청경채':[2,'포기'],'파프리카':[0.5,'개'],'피망':[0.5,'개'],'버섯':[100,'g'],'양송이버섯':[5,'개'],'표고버섯':[3,'개'],
+'소고기':[200,'g'],'돼지고기':[200,'g'],'다진 소고기':[150,'g'],'다진 돼지고기':[150,'g'],'닭고기':[250,'g'],'닭다리살':[250,'g'],'새우':[150,'g'],'연어':[200,'g'],'오징어':[1,'마리'],'참치':[1,'캔'],'햄':[100,'g'],'소시지':[2,'개'],'돈카츠':[2,'장'],'두부':[1,'모'],'순두부':[1,'봉'],'달걀':[2,'개'],'치즈':[2,'장'],'만두':[8,'개'],'완탕':[8,'개'],'떡국떡':[250,'g'],'당면':[80,'g'],'면':[180,'g'],'우동면':[2,'봉'],'볶음면':[2,'인분'],'파스타면':[180,'g'],'식빵':[2,'장'],'빵':[2,'조각'],'춘권피':[4,'장'],'크루통':[30,'g'],'김':[2,'장'],
+'우유':[200,'ml'],'요거트':[200,'g'],'그릭요거트':[200,'g'],'생크림':[100,'ml'],'버터':[20,'g'],'초콜릿':[50,'g'],'밀가루':[100,'g'],'빵가루':[50,'g'],'튀김가루':[80,'g'],'전분':[1,'큰술'],'오트밀':[80,'g'],'그래놀라':[50,'g'],'딸기':[6,'개'],'바나나':[1,'개'],'망고':[150,'g'],'키위':[1,'개'],'레몬':[0.5,'개'],'올리브':[30,'g'],'견과류':[20,'g'],'페타치즈':[40,'g'],
+'설탕':[1,'큰술'],'소금':[0.5,'작은술'],'후추':[0.2,'작은술'],'식용유':[1,'큰술'],'올리브유':[1,'큰술'],'참기름':[1,'작은술'],'식초':[1,'큰술'],'맛술':[1,'큰술'],'물엿':[1,'큰술'],'꿀':[1,'큰술'],'마요네즈':[2,'큰술'],'케첩':[1,'큰술'],'겨자소스':[1,'큰술'],'시저드레싱':[2,'큰술'],'바질페스토':[1,'큰술'],'카레':[2,'큰술'],'미소된장':[1,'큰술'],'미역':[10,'g'],'육수':[400,'ml'],'물':[300,'ml'],'바닐라':[1,'작은술'],'코코아':[1,'큰술'],'시나몬':[0.5,'작은술'],'계피':[0.5,'작은술'],'파슬리':[1,'큰술'],'페페론치노':[2,'개'],'춘장':[2,'큰술']
+};
+function fmtAmount(v,u){
+ const whole=Math.floor(v+1e-8), frac=v-whole;
+ let f='';
+ if(Math.abs(frac)<.04) f='';
+ else if(Math.abs(frac-.25)<.04) f='¼';
+ else if(Math.abs(frac-.5)<.04) f='½';
+ else if(Math.abs(frac-.75)<.04) f='¾';
+ else f=(Math.round(frac*10)/10).toString().replace(/^0/,'');
+ const amount=(whole?String(whole):'')+f;
+ return (amount||'약간')+(u||'');
+}
+function ingredientAmount(name,index){
+ const m=measure[name];
+ if(m)return {v:m[0],u:m[1]};
+ return index===0?{v:200,u:'g'}:index===1?{v:1,u:'큰술'}:{v:0.5,u:'작은술'};
+}
+function qtyText(ing,scale){return fmtAmount(ing.v*scale/2,ing.u)}
+function renderIngredients(r,scale){
+ return r.ings.map((x,i)=>`<div class="ing"><input type="checkbox" id="i${i}"><label for="i${i}">${x.name}</label><small>${qtyText(x,scale)}</small></div>`).join('');
+}
+
+const recipes=raw.map((r,i)=>{let base=r.ings.map((x,j)=>({name:x,...ingredientAmount(x,j)}));extraFor(r.name).forEach(x=>{if(!base.some(y=>y.name===x))base.push({name:x,...ingredientAmount(x,base.length)})});return {...r,id:i+1,ings:base,time:r.time,servings:2,color:colors[i%colors.length],steps:makeSteps(r),tip:makeTip(r)}});
 function makeSteps(r){
  const main=r.ings.slice(0,2).join('과 ');
  const k=r.kind;
@@ -85,8 +114,45 @@ function setCat(c,el){category=c;favMode=false;document.querySelectorAll('.cat')
 function setFilter(f,el){filter=f;document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));el.classList.add('active');favMode=f==='저장';render()}
 function favoritesOnly(){favMode=true;filter='저장';document.getElementById('heading').textContent='내가 저장한 레시피';render();document.getElementById('recipes').scrollIntoView({behavior:'smooth'})}
 function render(){let q=document.getElementById('query').value.trim().toLowerCase(),sort=document.getElementById('sort').value;let a=recipes.filter(r=>(category==='전체'||r.cat===category)&&(!favMode||isFav(r.id))&&(!q||[r.name,r.cat,r.desc,...r.ings.map(x=>x.name)].join(' ').toLowerCase().includes(q))&&(filter==='전체'||filter==='저장'||(filter==='빠른요리'&&r.time<=20)||(filter==='쉬운요리'&&r.time<=20)));if(sort==='time')a.sort((x,y)=>x.time-y.time);if(sort==='name')a.sort((x,y)=>x.name.localeCompare(y.name,'ko'));document.getElementById('count').textContent=`${a.length}개 레시피 표시 중`;document.getElementById('grid').innerHTML=a.length?a.map(r=>`<article class="card" onclick="openRecipe(${r.id})"><div class="art" style="background:${r.color}"><small>${r.cat}</small><span>${r.emoji}</span><button class="heart" onclick="toggleFav(${r.id},event)">${isFav(r.id)?'♥':'♡'}</button></div><div class="info"><h3>${r.name}</h3><p>${r.desc}</p><div class="meta"><span>◷ ${r.time}분</span><span>♨ ${r.kind}</span><span>2인분 기준</span></div><div class="foot"><span>자세한 조리법</span><span>열어보기 ↗</span></div></div></article>`).join(''):'<div class="empty">조건에 맞는 레시피가 없어요. 검색어나 카테고리를 바꿔보세요.</div>'}
-function openRecipe(id){let r=recipes.find(x=>x.id===id);let m=document.getElementById('modal');m.innerHTML=`<div class="modalhero" style="background:${r.color}"><span>${r.emoji}</span><button class="close" onclick="closeModal()">×</button></div><div class="mcontent"><div class="eyebrow">${r.cat} · MUKZIP COOKING GUIDE</div><h2>${r.name}</h2><p class="desc">${r.desc} 재료를 미리 준비하고 아래 순서대로 따라 해보세요.</p><div class="mmeta"><span>◷ 약 ${r.time}분</span><span>🍽 2인분 기준</span><span>조리 유형: ${r.kind}</span></div><div class="mcols"><div><h3>🧺 재료 준비</h3><div class="servings">분량 <button onclick="scaleQty(-1)">−</button><b id="scaleNum">2인분</b><button onclick="scaleQty(1)">+</button></div><div id="ings">${r.ings.map((x,i)=>`<div class="ing"><input type="checkbox" id="i${i}"><label for="i${i}">${x.name}</label><small>${x.qty}</small></div>`).join('')}</div></div><div><h3>👩‍🍳 자세한 조리 순서</h3>${r.steps.map((s,i)=>`<div class="step"><span class="num">${i+1}</span><span>${s}</span></div>`).join('')}<div class="tip"><b>💡 MUKZIP 조리 팁</b><br>${r.tip}</div></div></div><div class="actions"><button class="primary" onclick="toggleFav(${r.id});openRecipe(${r.id})">${isFav(r.id)?'♥ 저장됨':'♡ 즐겨찾기 저장'}</button><button class="secondary" onclick="window.print()">인쇄하기</button></div><div class="safety">안전하게 조리하기: 조리 전 손을 씻고 날재료와 익힌 음식의 도구를 구분하세요. 육류·해산물·달걀은 속까지 충분히 익히고, 조리한 음식은 오래 실온에 두지 마세요. 재료별 알레르기 유발 성분을 확인하세요.</div></div>`;document.getElementById('modalbg').classList.add('show');document.body.style.overflow='hidden';window.currentRecipe=id;window.currentScale=2}
-function scaleQty(n){window.currentScale=Math.max(1,Math.min(8,window.currentScale+n));document.getElementById('scaleNum').textContent=window.currentScale+'인분';toast('분량 표시 기준: '+window.currentScale+'인분')}
+
+function recipeSteps(r,scale){
+ const q=(name)=>{const x=r.ings.find(v=>v.name===name);return x?qtyText(x,scale):''};
+ const list=r.ings;
+ const first=list[0], second=list[1], third=list[2], fourth=list[3];
+ const main=list.slice(0,Math.min(3,list.length)).map(x=>`${x.name} ${qtyText(x,scale)}`).join(', ');
+ const kind=r.kind;
+ let steps=[
+ `재료를 먼저 준비해요. ${main}을(를) 계량하고, 채소는 깨끗이 씻어 먹기 좋은 크기로 썰어주세요.`,
+ `${first.name} ${qtyText(first,scale)}을(를) 먼저 손질해요. 팬이나 냄비에 식용유 ${q('식용유')||fmtAmount(scale/2,'큰술')}을 두르고 중불에서 재료를 볶아 향을 내주세요.`,
+ `${second.name} ${qtyText(second,scale)}와 ${third.name} ${qtyText(third,scale)}을(를) 넣고 골고루 섞어요. 양념 재료가 있다면 한꺼번에 붓지 말고 계량한 양의 2/3부터 넣어 맛을 확인해요.`,
+ `물 또는 육수는 ${q('물')||q('육수')||fmtAmount(scale*150,'ml')} 정도 넣고 재료가 익을 때까지 끓이거나 볶아주세요. 고기·해산물은 속까지 충분히 익혀야 해요.`,
+ `${fourth?fourth.name+' '+qtyText(fourth,scale)+'을(를) 더해요.':''} 마지막으로 간을 확인하고 접시에 담으면 완성!`
+ ];
+ if(['음료','디저트'].includes(kind)||['스무디','푸딩','베이킹','토스트','간식'].includes(kind)){
+ steps=[
+ `재료를 계량해요. ${main}을(를) 준비하고 과일은 씻어 물기를 닦은 뒤 한입 크기로 잘라주세요.`,
+ `${first.name} ${qtyText(first,scale)}을(를) 먼저 볼에 넣어요. 가루 재료가 있다면 체에 내려 뭉치지 않게 준비해요.`,
+ `${second.name} ${qtyText(second,scale)}와 ${third.name} ${qtyText(third,scale)}을(를) 넣고 주걱이나 거품기로 섞어요. 너무 오래 섞지 말고 재료가 고르게 섞일 정도로만 저어주세요.`,
+ `준비한 반죽이나 재료를 컵·팬·그릇에 나눠 담아요. 굽거나 데워야 하는 메뉴는 레시피에 맞는 온도와 시간으로 익히고, 뜨거운 용기는 조심해서 다뤄주세요.`,
+ `${fourth?fourth.name+' '+qtyText(fourth,scale)+'을(를) 올리거나 곁들여요.':''} 완성된 음식은 먹기 좋은 온도로 식혀 마무리해요.`
+ ];
+ }
+ return steps;
+}
+function openRecipe(id){
+ let r=recipes.find(x=>x.id===id),m=document.getElementById('modal');
+ window.currentRecipeId=id;window.currentScale=window.currentScale||2;
+ m.innerHTML=`<div class="modalhero" style="background:${r.color}"><span>${r.emoji}</span><button class="close" onclick="closeModal()">×</button></div><div class="mcontent"><div class="eyebrow">${r.cat} · MUKZIP COOKING GUIDE</div><h2>${r.name}</h2><p class="desc">${r.desc} 재료를 미리 계량하고 아래 순서대로 따라 해보세요.</p><div class="mmeta"><span>◷ 약 ${r.time}분</span><span>🍽 <b id="metaScale">${window.currentScale}인분</b></span><span>조리 유형: ${r.kind}</span></div><div class="mcols"><div><h3>🧺 재료 준비</h3><div class="servings">분량 <button onclick="scaleQty(-1)">−</button><b id="scaleNum">${window.currentScale}인분</b><button onclick="scaleQty(1)">+</button></div><div id="ings">${renderIngredients(r,window.currentScale)}</div></div><div><h3>👩‍🍳 자세한 조리 순서</h3><div id="recipeSteps">${recipeSteps(r,window.currentScale).map((s,i)=>`<div class="step"><span class="num">${i+1}</span><span>${s}</span></div>`).join('')}</div><div class="tip"><b>💡 MUKZIP 조리 팁</b><br>${r.tip}</div></div></div><div class="actions"><button class="primary" onclick="toggleFav(${r.id});openRecipe(${r.id})">${isFav(r.id)?'♥ 저장됨':'♡ 즐겨찾기 저장'}</button><button class="secondary" onclick="window.print()">인쇄하기</button></div><div class="safety">안전하게 조리하기: 조리 전 손을 씻고 날재료와 익힌 음식의 도구를 구분하세요. 육류·해산물은 속까지 충분히 익혀 드세요.</div></div>`;
+ document.getElementById('modalbg').classList.add('show');document.body.style.overflow='hidden';
+}
+function scaleQty(n){
+ window.currentScale=Math.max(1,Math.min(12,(window.currentScale||2)+n));
+ const r=recipes.find(x=>x.id===window.currentRecipeId);if(!r)return;
+ document.getElementById('scaleNum').textContent=window.currentScale+'인분';
+ document.getElementById('metaScale').textContent=window.currentScale+'인분';
+ document.getElementById('ings').innerHTML=renderIngredients(r,window.currentScale);
+ document.getElementById('recipeSteps').innerHTML=recipeSteps(r,window.currentScale).map((s,i)=>`<div class="step"><span class="num">${i+1}</span><span>${s}</span></div>`).join('');
+}
 function closeModal(){document.getElementById('modalbg').classList.remove('show');document.body.style.overflow=''}
 render();
 </script></body></html>
