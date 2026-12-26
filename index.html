@@ -32,20 +32,14 @@ footer{background:#20231d;color:white;padding:30px 0;margin-top:20px}footer p{fo
 .daily-track i{display:block;height:100%;background:#c9855e;border-radius:99px}
 .daily-percent{text-align:right;font-size:11px;color:#777}
 </style></head><body>
-<header><div class="wrap head"><div class="brand"><span class="mark">🥬</span>MUKZIP</div><nav class="nav"><a href="#recipes">레시피</a><a href="#planner">주간식단</a><a href="#notes">요리노트</a><a href="#guide">가이드</a></nav><button onclick="favoritesOnly()">♡ 저장한 레시피</button></div></header>
+<header><div class="wrap head"><div class="brand"><span class="mark">🥬</span>MUKZIP</div><nav class="nav"><a href="#recipes">레시피</a><a href="#notes">요리노트</a><a href="#guide">가이드</a></nav><button onclick="favoritesOnly()">♡ 저장한 레시피</button></div></header>
 <main><section class="wrap hero"><div><div class="eyebrow">THE RECIPE LIBRARY · 200+ DISHES</div><h1>오늘 뭐 먹지?<br><em>건강한 맛의 발견.</em></h1><p>한식부터 디저트까지, 메뉴를 고르고 재료를 확인하고<br>순서대로 따라 하면 나만의 한 끼가 완성돼요.</p><div class="search"><input id="query" placeholder="음식 이름, 재료, 카테고리 검색" onkeydown="if(event.key==='Enter')render()"><button onclick="render()">레시피 검색 ↗</button></div>
 <div class="feature-btns" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:15px">
 <button onclick="randomPick()" style="border:0;border-radius:12px;padding:12px 16px;font-size:12px;font-weight:800;background:#20231d;color:white">🎲 랜덤 음식 뽑기</button>
-<button onclick="document.getElementById('planner').scrollIntoView({behavior:'smooth'})" style="border:0;border-radius:12px;padding:12px 16px;font-size:12px;font-weight:800;background:#e8e9e0;color:#20231d">📅 주간 식단 짜기</button>
+
 </div></div><div class="hero-art"><span class="sticker a">200+ RECIPES ✦</span><div class="dish">🍛</div><span class="sticker b">COOK SOMETHING GOOD</span></div></section>
 <section class="wrap section" id="categories"><div class="section-head"><div><div class="eyebrow">BROWSE CATEGORIES</div><h2>오늘은 어떤 요리?</h2></div><p>카테고리를 눌러 메뉴를 골라보세요.</p></div><div class="cats" id="cats"></div></section>
 <section class="wrap section" id="recipes"><div class="section-head"><div><div class="eyebrow">FIND YOUR NEXT MEAL</div><h2 id="heading">전체 레시피</h2></div><p id="count">총 레시피</p></div><div class="toolbar"><div class="filters"><button class="filter active" onclick="setFilter('전체',this)">전체</button><button class="filter" onclick="setFilter('빠른요리',this)">20분 이내</button><button class="filter" onclick="setFilter('쉬운요리',this)">초보 추천</button><button class="filter" onclick="setFilter('저장',this)">즐겨찾기</button></div><select id="sort" onchange="render()"><option value="popular">추천순</option><option value="time">조리시간순</option><option value="name">이름순</option></select></div><div class="grid" id="grid"></div></section>
-
-<section class="wrap section" id="planner">
-<div class="section-head"><div><div class="eyebrow">HEALTHY WEEKLY PLAN</div><h2>건강 주간 식단표</h2></div><p>균형 잡힌 한식 위주로 자동 생성</p></div>
-<button onclick="generateWeeklyPlan()" style="border:0;border-radius:12px;padding:12px 20px;font-weight:800;background:#20231d;color:white">✨ 이번 주 식단 생성하기</button>
-<div id="plannerResult" class="planner" style="display:none;background:white;border-radius:18px;padding:20px;margin-top:15px"></div>
-</section>
 
 <section class="wrap section" id="notes">
 <div class="section-head"><div><div class="eyebrow">COOKING NOTES</div><h2>나의 요리 노트</h2></div><p>레시피별 메모는 각 레시피 안에서 확인</p></div>
@@ -274,26 +268,70 @@ function render(){let q=document.getElementById('query').value.trim().toLowerCas
 function recipeSteps(r,scale){
  const q=(name)=>{const x=r.ings.find(v=>v.name===name);return x?qtyText(x,scale):''};
  const list=r.ings;
- const first=list[0], second=list[1], third=list[2], fourth=list[3];
- const main=list.slice(0,Math.min(3,list.length)).map(x=>`${x.name} ${qtyText(x,scale)}`).join(', ');
- const kind=r.kind;
- let steps=[
- `재료를 먼저 준비해요. ${main}을(를) 계량하고, 채소는 깨끗이 씻어 먹기 좋은 크기로 썰어주세요.`,
- `${first.name} ${qtyText(first,scale)}을(를) 먼저 손질해요. 팬이나 냄비에 식용유 ${q('식용유')||fmtAmount(scale/2,'큰술')}을 두르고 중불에서 재료를 볶아 향을 내주세요.`,
- `${second.name} ${qtyText(second,scale)}와 ${third.name} ${qtyText(third,scale)}을(를) 넣고 골고루 섞어요. 양념 재료가 있다면 한꺼번에 붓지 말고 계량한 양의 2/3부터 넣어 맛을 확인해요.`,
- `물 또는 육수는 ${q('물')||q('육수')||fmtAmount(scale*150,'ml')} 정도 넣고 재료가 익을 때까지 끓이거나 볶아주세요. 고기·해산물은 속까지 충분히 익혀야 해요.`,
- `${fourth?fourth.name+' '+qtyText(fourth,scale)+'을(를) 더해요.':''} 마지막으로 간을 확인하고 접시에 담으면 완성!`
- ];
- if(['음료','디저트'].includes(kind)||['스무디','푸딩','베이킹','토스트','간식'].includes(kind)){
- steps=[
- `재료를 계량해요. ${main}을(를) 준비하고 과일은 씻어 물기를 닦은 뒤 한입 크기로 잘라주세요.`,
- `${first.name} ${qtyText(first,scale)}을(를) 먼저 볼에 넣어요. 가루 재료가 있다면 체에 내려 뭉치지 않게 준비해요.`,
- `${second.name} ${qtyText(second,scale)}와 ${third.name} ${qtyText(third,scale)}을(를) 넣고 주걱이나 거품기로 섞어요. 너무 오래 섞지 말고 재료가 고르게 섞일 정도로만 저어주세요.`,
- `준비한 반죽이나 재료를 컵·팬·그릇에 나눠 담아요. 굽거나 데워야 하는 메뉴는 레시피에 맞는 온도와 시간으로 익히고, 뜨거운 용기는 조심해서 다뤄주세요.`,
- `${fourth?fourth.name+' '+qtyText(fourth,scale)+'을(를) 올리거나 곁들여요.':''} 완성된 음식은 먹기 좋은 온도로 식혀 마무리해요.`
- ];
+ const name = r.name;
+ const kind = r.kind;
+ const cat = r.cat;
+ 
+ // 레시피 이름과 종류에 따라 더 구체적인 단계 생성
+ const steps = [];
+ 
+ // 1단계: 재료 준비 (공통이지만 조금 다르게)
+ if (kind === '무침' || kind === '샐러드') {
+   steps.push(`${list.slice(0,2).map(x=>x.name).join('과 ')}를 깨끗이 씻어 물기를 충분히 제거해요. 먹기 좋은 크기로 썰어주세요.`);
+ } else if (kind === '국' || kind === '찌개') {
+   steps.push(`재료를 손질해요. ${list[0].name}은 먹기 좋은 크기로 준비하고, 채소는 씻어 물기를 빼주세요.`);
+ } else if (kind === '볶음' || kind === '볶음밥') {
+   steps.push(`${list.slice(0,3).map(x=>x.name).join(', ')}을 준비해요. 밥은 고슬고슬한 찬밥을 쓰면 더 좋아요.`);
+ } else {
+   steps.push(`재료를 준비해요. ${list.slice(0,3).map(x=>`${x.name} ${qtyText(x,scale)}`).join(', ')}을 계량하고 손질해주세요.`);
  }
- return steps;
+ 
+ // 2단계: 본격 조리 (이름별로 분기)
+ if (name.includes('김치')) {
+   steps.push(`김치를 먼저 팬에 넣고 중불에서 볶아 신맛을 날려요. 돼지고기나 다른 재료가 있다면 함께 넣어 겉면이 익을 때까지 볶아주세요.`);
+ } else if (name.includes('된장') || name.includes('미소')) {
+   steps.push(`된장을 소량의 물에 풀어 걸러주세요. 냄비에 물이나 육수를 붓고 채소를 먼저 넣어 끓여요.`);
+ } else if (name.includes('계란') || name.includes('달걀')) {
+   steps.push(`달걀을 볼에 풀어 소금으로 간을 해요. 팬을 중약불로 예열하고 기름을 둘러 달걀물을 부어주세요.`);
+ } else if (kind === '무침') {
+   steps.push(`양념 재료(${list.slice(-2).map(x=>x.name).join(', ')})를 작은 그릇에 미리 섞어 두어요. 손질한 채소에 양념을 넣고 고루 버무려요.`);
+ } else if (kind === '조림') {
+   steps.push(`냄비에 간장·설탕 등 양념과 물을 넣고 끓여요. 주재료를 넣고 중약불에서 국물이 자작해질 때까지 조려주세요.`);
+ } else if (kind === '국' || kind === '찌개') {
+   steps.push(`냄비에 물이나 육수를 붓고 끓여요. 끓기 시작하면 거품을 걷고 불을 낮춰 재료가 부드러워질 때까지 익혀요.`);
+ } else if (kind === '볶음') {
+   steps.push(`팬을 강불로 달군 뒤 기름을 두르고 주재료부터 넣어 빠르게 볶아요. 재료가 익으면 양념을 넣고 섞어주세요.`);
+ } else {
+   steps.push(`팬이나 냄비를 중불로 예열해요. ${list[0].name}부터 넣어 익히기 시작해요.`);
+ }
+ 
+ // 3단계: 추가 재료
+ if (list.length > 2) {
+   const mid = list.slice(1, 4);
+   steps.push(`${mid.map(x=>x.name).join(', ')}을(를) 넣고 잘 섞어주세요. 양념은 한 번에 다 넣지 말고 맛을 보면서 조절해요.`);
+ }
+ 
+ // 4단계: 마무리
+ if (kind === '무침' || cat === '반찬') {
+   steps.push(`참기름이나 깨를 넣고 한 번 더 버무려요. 바로 먹거나 냉장 보관하세요.`);
+ } else if (kind === '국' || kind === '찌개') {
+   steps.push(`대파나 고춧가루 등 마무리 재료를 넣고 한소끔 더 끓인 뒤 불을 끄세요. 간을 확인하고 그릇에 담아요.`);
+ } else if (name.includes('파스타') || name.includes('면')) {
+   steps.push(`삶은 면을 넣고 소스에 잘 버무려요. 면수가 필요하면 조금씩 더해 농도를 맞춰주세요.`);
+ } else {
+   steps.push(`마지막으로 간을 보고 부족한 맛을 더해요. 접시에 예쁘게 담아 완성!`);
+ }
+ 
+ // 5단계: 팁성 마무리
+ if (kind === '볶음밥') {
+   steps.push(`밥이 눌어붙지 않도록 주걱으로 펼치며 볶아주세요. 계란을 올린 뒤 바로 먹으면 더 맛있어요.`);
+ } else if (kind === '조림') {
+   steps.push(`국물이 거의 졸아들면 불을 끄고 뚜껑을 덮어 5분 정도 뜸을 들여요. 양념이 더 잘 배어요.`);
+ } else {
+   steps.push(`완성된 음식은 따뜻할 때 즐기세요. 남은 음식은 식힌 뒤 냉장 보관하세요.`);
+ }
+ 
+ return steps.slice(0, 5); // 최대 5단계
 }
 function openRecipe(id){
  let r=recipes.find(x=>x.id===id),m=document.getElementById('modal');
@@ -336,8 +374,7 @@ const substitutions = {
 };
 
 let notes = SafeStorage.get('mukzip_notes',{});
-let weeklyPlan = null;
-try { weeklyPlan = SafeStorage.get('mukzip_plan', null); } catch(e) { weeklyPlan = null; }
+
 
 function randomPick(){
   let pool = recipes.filter(r => category==='전체' || r.cat===category);
@@ -366,39 +403,6 @@ function renderGlobalNotes(){
     return r ? `<div style="background:white;border-radius:12px;padding:12px;margin:8px 0;font-size:12px"><b>${r.name}</b><br>${text}</div>` : '';
   }).join('') || '<p style="color:#777">아직 저장된 노트가 없어요. 레시피에서 메모를 남겨보세요.</p>';
   el.innerHTML = list;
-}
-
-function generateWeeklyPlan(){
-  const days = ['월','화','수','목','금','토','일'];
-  const mains = recipes.filter(r => ['한식','일식','중식','양식'].includes(r.cat) && r.time <= 45 && r.kind !== '디저트');
-  const sides = recipes.filter(r => r.cat === '반찬');
-  const soups = recipes.filter(r => r.kind === '국' || r.kind === '찌개');
-  const plan = days.map(day => {
-    const main = mains[Math.floor(Math.random()*mains.length)] || recipes[0];
-    const side1 = sides[Math.floor(Math.random()*sides.length)] || recipes[0];
-    const side2 = sides[Math.floor(Math.random()*sides.length)] || recipes[0];
-    const soup = soups[Math.floor(Math.random()*soups.length)] || main;
-    return {day, meals: [
-      {type:'아침', name: soup.name, emoji: soup.emoji},
-      {type:'점심', name: main.name, emoji: main.emoji},
-      {type:'저녁', name: main.name, emoji: main.emoji, sides: [side1.name, side2.name]}
-    ]};
-  });
-  weeklyPlan = plan;
-  SafeStorage.set('mukzip_plan', plan);
-  renderPlan(plan);
-  toast('건강한 주간 식단이 생성되었어요! 📅');
-}
-
-function renderPlan(plan){
-  const el = document.getElementById('plannerResult');
-  if(!el) return;
-  el.style.display = 'block';
-  el.innerHTML = `<h3 style="margin:0 0 12px">이번 주 추천 식단</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px">${plan.map(d=>`
-    <div style="background:#faf8f5;border:1px solid #e9e8e0;border-radius:12px;padding:10px;font-size:11px"><h4 style="margin:0 0 8px">${d.day}</h4>
-      ${d.meals.map(m=>`<div style="margin:6px 0;padding:6px;background:white;border-radius:8px;font-size:10px"><b>${m.type}</b> ${m.emoji||''} ${m.name}${m.sides? '<br><small>반찬: '+m.sides.join(', ')+'</small>':''}</div>`).join('')}
-    </div>`).join('')}</div>
-  <p style="font-size:11px;color:#777;margin-top:12px">채소·단백질·국물 요리를 균형 있게 배치했어요. 취향에 맞게 조정하세요.</p>`;
 }
 
 // openRecipe 함수를 확장하여 노트와 대체재료 추가
@@ -433,9 +437,9 @@ openRecipe = function(id){
   }, 50);
 };
 
-// 초기화 시 노트와 식단 렌더
+// 초기화 시 노트 렌더
 setTimeout(() => {
   renderGlobalNotes();
-  if(weeklyPlan) renderPlan(weeklyPlan);
+  
 }, 100);
 </script></body></html>
