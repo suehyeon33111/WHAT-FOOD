@@ -111,11 +111,11 @@ function nutritionHTML(r,s){
  const vals=[total[0],total[1],total[2],total[3],calcium];
  const units=['kcal','g','g','g','mg'];
  const rows=names.map((name,i)=>{
-  const pct=Math.round(vals[i]/refs[i]*100);
   const one=i===4?calciumPer:per[i];
-  return `<div class="daily-row"><div class="daily-label"><b>${name}</b><span>${vals[i]}${units[i]} <small>(1인분 ${one}${units[i]})</small></span></div><div class="daily-track"><i style="width:${Math.min(pct,100)}%"></i></div><div class="daily-percent">1일 기준 ${pct}%</div></div>`;
+  const pct=Math.round(one/refs[i]*100);
+  return `<div class="daily-row"><div class="daily-label"><b>${name}</b><span>${one}${units[i]}</span></div><div class="daily-track"><i style="width:${Math.min(pct,100)}%"></i></div><div class="daily-percent">1인분 기준 · 1일 기준치의 ${pct}%</div></div>`;
  }).join('');
- return `<section class="nutrition"><div class="nutrition-title"><b>🥗 영양정보</b><small>선택한 ${s}인분 전체 기준</small></div><div class="nutrition-total"><strong>${total[0].toLocaleString('ko-KR')}</strong><span>kcal</span><small>1인분 약 ${per[0].toLocaleString('ko-KR')} kcal</small></div><div class="nutrition-grid"><div><b>${total[1]}g</b><small>탄수화물</small><em>1인분 ${per[1]}g</em></div><div><b>${total[2]}g</b><small>단백질</small><em>1인분 ${per[2]}g</em></div><div><b>${total[3]}g</b><small>지방</small><em>1인분 ${per[3]}g</em></div><div><b>${calcium}mg</b><small>칼슘</small><em>1인분 ${calciumPer}mg</em></div></div><div class="daily-title">📊 1일 영양성분 기준치 대비</div>${rows}<p>기준값: 열량 2,000kcal, 탄수화물 324g, 단백질 55g, 지방 54g, 칼슘 700mg. 선택한 전체 인분의 추정량으로 계산했어요. 칼슘은 일부 재료의 대표값으로 추정했으며, 데이터가 없는 재료는 계산에서 제외했어요. 실제 값은 재료·제품·조리법에 따라 달라질 수 있고, 1일 기준치는 일반적인 식품 표시 참고값으로 개인별 필요량이나 청소년의 영양 필요량과는 다를 수 있어요.</p></section>`;
+ return `<section class="nutrition"><div class="nutrition-title"><b>🥗 영양정보</b><small>선택한 ${s}인분 전체 기준</small></div><div class="nutrition-total"><strong>${total[0].toLocaleString('ko-KR')}</strong><span>kcal</span><small>1인분 약 ${per[0].toLocaleString('ko-KR')} kcal</small></div><div class="nutrition-grid"><div><b>${total[1]}g</b><small>탄수화물</small><em>1인분 ${per[1]}g</em></div><div><b>${total[2]}g</b><small>단백질</small><em>1인분 ${per[2]}g</em></div><div><b>${total[3]}g</b><small>지방</small><em>1인분 ${per[3]}g</em></div><div><b>${calcium}mg</b><small>칼슘</small><em>1인분 ${calciumPer}mg</em></div></div><div class="daily-title">📊 1인분 기준 · 1일 영양성분 기준치 대비</div>${rows}<p>기준값: 열량 2,000kcal, 탄수화물 324g, 단백질 55g, 지방 54g, 칼슘 700mg. 아래 기준치 대비 비율은 선택한 전체 인분 수와 관계없이 1인분의 추정량으로 계산했어요. 칼슘은 일부 재료의 대표값으로 추정했으며, 데이터가 없는 재료는 계산에서 제외했어요. 실제 값은 재료·제품·조리법에 따라 달라질 수 있고, 1일 기준치는 일반적인 식품 표시 참고값으로 개인별 필요량이나 청소년의 영양 필요량과는 다를 수 있어요.</p></section>`;
 }
 
 function renderIngredients(r,scale){
