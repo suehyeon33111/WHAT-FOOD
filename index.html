@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#171915"><title>MUKZIP — 100가지 레시피 아카이브</title>
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#171915"><title>MUKZIP — 200+ 레시피 아카이브</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap');
 :root{--bg:#f6f5f0;--paper:#fff;--ink:#20231d;--muted:#777b70;--line:#e9e8e0;--green:#b7d86b;--gd:#526b27;--shadow:0 16px 45px #22271a17}
@@ -32,15 +32,105 @@ footer{background:#20231d;color:white;padding:30px 0;margin-top:20px}footer p{fo
 .daily-track i{display:block;height:100%;background:#c9855e;border-radius:99px}
 .daily-percent{text-align:right;font-size:11px;color:#777}
 </style></head><body>
-<header><div class="wrap head"><div class="brand"><span class="mark">🥬</span>MUKZIP</div><nav class="nav"><a href="#recipes">레시피</a><a href="#categories">카테고리</a><a href="#guide">조리 가이드</a></nav><button onclick="favoritesOnly()">♡ 저장한 레시피</button></div></header>
-<main><section class="wrap hero"><div><div class="eyebrow">THE RECIPE LIBRARY · 100 DISHES</div><h1>오늘 뭐 먹지?<br><em>100가지 맛의 발견.</em></h1><p>한식부터 디저트까지, 메뉴를 고르고 재료를 확인하고<br>순서대로 따라 하면 나만의 한 끼가 완성돼요.</p><div class="search"><input id="query" placeholder="음식 이름, 재료, 카테고리 검색" onkeydown="if(event.key==='Enter')render()"><button onclick="render()">레시피 검색 ↗</button></div></div><div class="hero-art"><span class="sticker a">100 RECIPES ✦</span><div class="dish">🍛</div><span class="sticker b">COOK SOMETHING GOOD</span></div></section>
+<header><div class="wrap head"><div class="brand"><span class="mark">🥬</span>MUKZIP</div><nav class="nav"><a href="#recipes">레시피</a><a href="#planner">주간식단</a><a href="#notes">요리노트</a><a href="#guide">가이드</a></nav><button onclick="favoritesOnly()">♡ 저장한 레시피</button></div></header>
+<main><section class="wrap hero"><div><div class="eyebrow">THE RECIPE LIBRARY · 200+ DISHES</div><h1>오늘 뭐 먹지?<br><em>건강한 맛의 발견.</em></h1><p>한식부터 디저트까지, 메뉴를 고르고 재료를 확인하고<br>순서대로 따라 하면 나만의 한 끼가 완성돼요.</p><div class="search"><input id="query" placeholder="음식 이름, 재료, 카테고리 검색" onkeydown="if(event.key==='Enter')render()"><button onclick="render()">레시피 검색 ↗</button></div>
+<div class="feature-btns" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:15px">
+<button onclick="randomPick()" style="border:0;border-radius:12px;padding:12px 16px;font-size:12px;font-weight:800;background:#20231d;color:white">🎲 랜덤 음식 뽑기</button>
+<button onclick="document.getElementById('planner').scrollIntoView({behavior:'smooth'})" style="border:0;border-radius:12px;padding:12px 16px;font-size:12px;font-weight:800;background:#e8e9e0;color:#20231d">📅 주간 식단 짜기</button>
+</div></div><div class="hero-art"><span class="sticker a">200+ RECIPES ✦</span><div class="dish">🍛</div><span class="sticker b">COOK SOMETHING GOOD</span></div></section>
 <section class="wrap section" id="categories"><div class="section-head"><div><div class="eyebrow">BROWSE CATEGORIES</div><h2>오늘은 어떤 요리?</h2></div><p>카테고리를 눌러 메뉴를 골라보세요.</p></div><div class="cats" id="cats"></div></section>
-<section class="wrap section" id="recipes"><div class="section-head"><div><div class="eyebrow">FIND YOUR NEXT MEAL</div><h2 id="heading">전체 레시피</h2></div><p id="count">총 100가지 레시피</p></div><div class="toolbar"><div class="filters"><button class="filter active" onclick="setFilter('전체',this)">전체</button><button class="filter" onclick="setFilter('빠른요리',this)">20분 이내</button><button class="filter" onclick="setFilter('쉬운요리',this)">초보 추천</button><button class="filter" onclick="setFilter('저장',this)">즐겨찾기</button></div><select id="sort" onchange="render()"><option value="popular">추천순</option><option value="time">조리시간순</option><option value="name">이름순</option></select></div><div class="grid" id="grid"></div></section>
+<section class="wrap section" id="recipes"><div class="section-head"><div><div class="eyebrow">FIND YOUR NEXT MEAL</div><h2 id="heading">전체 레시피</h2></div><p id="count">총 레시피</p></div><div class="toolbar"><div class="filters"><button class="filter active" onclick="setFilter('전체',this)">전체</button><button class="filter" onclick="setFilter('빠른요리',this)">20분 이내</button><button class="filter" onclick="setFilter('쉬운요리',this)">초보 추천</button><button class="filter" onclick="setFilter('저장',this)">즐겨찾기</button></div><select id="sort" onchange="render()"><option value="popular">추천순</option><option value="time">조리시간순</option><option value="name">이름순</option></select></div><div class="grid" id="grid"></div></section>
+
+<section class="wrap section" id="planner">
+<div class="section-head"><div><div class="eyebrow">HEALTHY WEEKLY PLAN</div><h2>건강 주간 식단표</h2></div><p>균형 잡힌 한식 위주로 자동 생성</p></div>
+<button onclick="generateWeeklyPlan()" style="border:0;border-radius:12px;padding:12px 20px;font-weight:800;background:#20231d;color:white">✨ 이번 주 식단 생성하기</button>
+<div id="plannerResult" class="planner" style="display:none;background:white;border-radius:18px;padding:20px;margin-top:15px"></div>
+</section>
+
+<section class="wrap section" id="notes">
+<div class="section-head"><div><div class="eyebrow">COOKING NOTES</div><h2>나의 요리 노트</h2></div><p>레시피별 메모는 각 레시피 안에서 확인</p></div>
+<div id="globalNotes"></div>
+</section>
+
 <section class="wrap section" id="guide"><div class="section-head"><div><div class="eyebrow">COOKING SMART</div><h2>맛있고 안전하게 요리하기</h2></div></div><div style="background:#e8eddb;border-radius:18px;padding:22px 24px;font-size:12px;line-height:1.9;color:#515b42"><b>조리 전 손 씻기</b> · 날고기·생선·채소용 도마와 칼 구분하기 · 냉장 식재료는 차갑게 보관하기 · 육류와 해산물은 중심부까지 충분히 익히기. 레시피의 시간은 화력과 재료 크기에 따라 달라질 수 있으니 상태를 확인하세요.<br><span style="font-size:10px">식품안전 안내: <a href="https://www.foodsafetykorea.go.kr/portal/board/boardDetail.do?bbs_no=bbs401&menu_no=4419&ntctxt_no=1068743" target="_blank" rel="noopener">식품안전나라 식중독 예방법 ↗</a></span></div></section></main>
 <footer><div class="wrap"><div class="brand"><span class="mark">🥬</span>MUKZIP</div><p>100개의 레시피와 함께하는 오늘의 요리 아카이브.<br>재료와 조리 과정은 가정용 기본 예시이며, 제품·화력·재료 상태에 따라 조절하세요.</p></div></footer>
 <div class="modalbg" id="modalbg" onclick="if(event.target===this)closeModal()"><div class="modal" id="modal"></div></div><div class="toast" id="toast"></div>
 <script>
-const raw=[{"name": "김치찌개", "cat": "한식", "emoji": "🍲", "time": 30, "kind": "찌개", "desc": "익은 김치와 돼지고기를 먼저 볶아 감칠맛을 끌어내는 집밥 찌개.", "ings": ["김치", "돼지고기", "두부", "양파"]}, {"name": "된장찌개", "cat": "한식", "emoji": "🍲", "time": 25, "kind": "찌개", "desc": "된장의 구수함에 채소와 두부를 더한 기본 찌개.", "ings": ["된장", "두부", "애호박", "양파"]}, {"name": "순두부찌개", "cat": "한식", "emoji": "🥘", "time": 20, "kind": "찌개", "desc": "부드러운 순두부와 얼큰한 국물이 어울리는 메뉴.", "ings": ["순두부", "달걀", "대파", "고춧가루"]}, {"name": "부대찌개", "cat": "한식", "emoji": "🍲", "time": 30, "kind": "찌개", "desc": "햄과 김치, 채소를 한 냄비에 끓여 나눠 먹는 메뉴.", "ings": ["햄", "소시지", "김치", "두부"]}, {"name": "미역국", "cat": "한식", "emoji": "🥣", "time": 35, "kind": "국", "desc": "불린 미역을 볶아 깊은 맛을 내는 따뜻한 국.", "ings": ["미역", "소고기", "국간장", "참기름"]}, {"name": "소고기뭇국", "cat": "한식", "emoji": "🥣", "time": 35, "kind": "국", "desc": "무의 시원한 단맛과 소고기의 감칠맛이 나는 맑은 국.", "ings": ["소고기", "무", "대파", "국간장"]}, {"name": "콩나물국", "cat": "한식", "emoji": "🥣", "time": 15, "kind": "국", "desc": "아삭한 콩나물로 빠르게 끓이는 담백한 국.", "ings": ["콩나물", "대파", "마늘", "국간장"]}, {"name": "떡국", "cat": "한식", "emoji": "🍜", "time": 20, "kind": "국", "desc": "쫄깃한 떡과 고명을 올려 완성하는 한 그릇.", "ings": ["떡국떡", "달걀", "대파", "국간장"]}, {"name": "김치볶음밥", "cat": "한식", "emoji": "🍚", "time": 15, "kind": "볶음밥", "desc": "김치를 충분히 볶아 밥알에 맛을 입히는 볶음밥.", "ings": ["김치", "밥", "대파", "달걀"]}, {"name": "새우볶음밥", "cat": "한식", "emoji": "🍤", "time": 15, "kind": "볶음밥", "desc": "탱글한 새우와 고슬한 밥을 함께 볶는 메뉴.", "ings": ["새우", "밥", "달걀", "대파"]}, {"name": "불고기덮밥", "cat": "한식", "emoji": "🍚", "time": 25, "kind": "덮밥", "desc": "달큰한 간장 양념 소고기를 밥 위에 얹는 덮밥.", "ings": ["소고기", "양파", "간장", "밥"]}, {"name": "제육볶음", "cat": "한식", "emoji": "🥘", "time": 25, "kind": "볶음", "desc": "매콤달콤한 양념이 고기에 배도록 볶는 반찬.", "ings": ["돼지고기", "양파", "고추장", "대파"]}, {"name": "오징어볶음", "cat": "한식", "emoji": "🦑", "time": 20, "kind": "볶음", "desc": "오징어를 짧고 빠르게 볶아 부드럽게 즐기는 메뉴.", "ings": ["오징어", "양파", "고추장", "대파"]}, {"name": "닭갈비", "cat": "한식", "emoji": "🍗", "time": 30, "kind": "볶음", "desc": "채소와 닭고기를 매콤한 양념에 볶아내는 메뉴.", "ings": ["닭고기", "양배추", "고구마", "고추장"]}, {"name": "간장찜닭", "cat": "한식", "emoji": "🍗", "time": 40, "kind": "찜", "desc": "간장 양념이 닭고기와 채소에 스며들도록 졸이는 요리.", "ings": ["닭고기", "감자", "당근", "간장"]}, {"name": "계란말이", "cat": "한식", "emoji": "🍳", "time": 12, "kind": "부침", "desc": "잘게 썬 채소를 넣고 약불에서 차근차근 말아내요.", "ings": ["달걀", "대파", "당근", "소금"]}, {"name": "감자전", "cat": "한식", "emoji": "🥔", "time": 20, "kind": "전", "desc": "감자의 전분을 활용해 가장자리를 바삭하게 부치는 전.", "ings": ["감자", "소금", "식용유", "양파"]}, {"name": "애호박전", "cat": "한식", "emoji": "🥒", "time": 15, "kind": "전", "desc": "얇게 썬 애호박에 가볍게 옷을 입혀 부치는 전.", "ings": ["애호박", "달걀", "밀가루", "소금"]}, {"name": "두부조림", "cat": "한식", "emoji": "🧈", "time": 20, "kind": "조림", "desc": "노릇하게 구운 두부에 짭조름한 양념을 배게 해요.", "ings": ["두부", "간장", "대파", "고춧가루"]}, {"name": "잡채", "cat": "한식", "emoji": "🍜", "time": 35, "kind": "볶음", "desc": "재료를 따로 볶아 당면과 양념에 고루 버무리는 요리.", "ings": ["당면", "시금치", "당근", "간장"]}, {"name": "일본식 오므라이스", "cat": "일식", "emoji": "🍛", "time": 25, "kind": "덮밥", "desc": "케첩 볶음밥에 촉촉한 달걀을 덮어 완성해요.", "ings": ["밥", "달걀", "양파", "케첩"]}, {"name": "가츠동", "cat": "일식", "emoji": "🍱", "time": 25, "kind": "덮밥", "desc": "바삭하게 익힌 돈카츠에 양파 달걀 소스를 곁들여요.", "ings": ["돈카츠", "밥", "달걀", "양파"]}, {"name": "규동", "cat": "일식", "emoji": "🍚", "time": 20, "kind": "덮밥", "desc": "얇은 소고기와 양파를 달큰한 국물에 익혀 밥에 얹어요.", "ings": ["소고기", "양파", "밥", "간장"]}, {"name": "오야코동", "cat": "일식", "emoji": "🍚", "time": 20, "kind": "덮밥", "desc": "닭고기와 양파를 익힌 뒤 달걀을 부드럽게 더해요.", "ings": ["닭고기", "달걀", "양파", "밥"]}, {"name": "연어덮밥", "cat": "일식", "emoji": "🍣", "time": 15, "kind": "덮밥", "desc": "신선한 재료를 위생적으로 준비해 밥과 곁들이는 덮밥.", "ings": ["연어", "밥", "오이", "간장"]}, {"name": "참치마요덮밥", "cat": "일식", "emoji": "🍚", "time": 10, "kind": "덮밥", "desc": "참치와 마요네즈를 섞어 간편하게 완성하는 한 그릇.", "ings": ["참치", "밥", "마요네즈", "김"]}, {"name": "야키소바", "cat": "일식", "emoji": "🍜", "time": 20, "kind": "볶음면", "desc": "채소와 면을 소스에 빠르게 볶아내는 일본식 볶음면.", "ings": ["볶음면", "양배추", "당근", "돼지고기"]}, {"name": "간장버터우동", "cat": "일식", "emoji": "🍜", "time": 12, "kind": "면", "desc": "쫄깃한 우동에 버터와 간장을 더해 고소하게 만들어요.", "ings": ["우동면", "간장", "버터", "대파"]}, {"name": "카레라이스", "cat": "일식", "emoji": "🍛", "time": 35, "kind": "카레", "desc": "채소를 충분히 볶고 카레를 풀어 부드럽게 끓여요.", "ings": ["카레", "감자", "당근", "양파"]}, {"name": "미소된장국", "cat": "일식", "emoji": "🥣", "time": 10, "kind": "국", "desc": "미소를 마지막에 풀어 향을 살리는 맑은 국.", "ings": ["미소된장", "두부", "미역", "대파"]}, {"name": "타마고산도", "cat": "일식", "emoji": "🥪", "time": 15, "kind": "샌드위치", "desc": "폭신한 달걀 샐러드를 식빵 사이에 채워요.", "ings": ["식빵", "달걀", "마요네즈", "소금"]}, {"name": "오코노미야키", "cat": "일식", "emoji": "🥞", "time": 25, "kind": "부침", "desc": "잘게 썬 양배추 반죽을 도톰하게 부쳐요.", "ings": ["양배추", "달걀", "밀가루", "대파"]}, {"name": "야키토리풍 닭꼬치", "cat": "일식", "emoji": "🍢", "time": 25, "kind": "구이", "desc": "닭고기와 대파를 번갈아 꽂아 양념을 발라 익혀요.", "ings": ["닭고기", "대파", "간장", "설탕"]}, {"name": "새우튀김덮밥", "cat": "일식", "emoji": "🍤", "time": 25, "kind": "덮밥", "desc": "새우를 바삭하게 익혀 밥과 소스를 곁들여요.", "ings": ["새우", "밥", "달걀", "튀김가루"]}, {"name": "냉우동", "cat": "일식", "emoji": "🍜", "time": 15, "kind": "면", "desc": "차갑게 식힌 면에 시원한 간장 육수를 부어요.", "ings": ["우동면", "오이", "김", "쯔유"]}, {"name": "일본식 계란찜", "cat": "일식", "emoji": "🥚", "time": 20, "kind": "찜", "desc": "달걀물을 고운 체에 내려 약한 열로 부드럽게 익혀요.", "ings": ["달걀", "물", "소금", "표고버섯"]}, {"name": "연어 데리야끼", "cat": "일식", "emoji": "🐟", "time": 20, "kind": "구이", "desc": "연어를 익힌 뒤 데리야끼 소스를 윤기 나게 졸여요.", "ings": ["연어", "간장", "맛술", "설탕"]}, {"name": "소고기 야끼니쿠 덮밥", "cat": "일식", "emoji": "🥩", "time": 20, "kind": "덮밥", "desc": "얇은 소고기를 구워 달큰한 소스와 밥에 곁들여요.", "ings": ["소고기", "밥", "양파", "간장"]}, {"name": "김초밥", "cat": "일식", "emoji": "🍙", "time": 30, "kind": "초밥", "desc": "간을 한 밥과 채소를 김에 단단히 말아 썰어요.", "ings": ["밥", "김", "오이", "당근"]}, {"name": "나폴리탄 스파게티", "cat": "일식", "emoji": "🍝", "time": 20, "kind": "면", "desc": "케첩과 채소를 볶아 면에 버무리는 일본식 파스타.", "ings": ["파스타면", "소시지", "양파", "케첩"]}, {"name": "토마토 달걀볶음", "cat": "중식", "emoji": "🍅", "time": 12, "kind": "볶음", "desc": "토마토의 산뜻함과 폭신한 달걀을 함께 볶아요.", "ings": ["토마토", "달걀", "대파", "소금"]}, {"name": "마파두부", "cat": "중식", "emoji": "🌶️", "time": 20, "kind": "볶음", "desc": "두부가 부서지지 않게 소스에 살살 섞어 졸여요.", "ings": ["두부", "다진 돼지고기", "대파", "마파소스"]}, {"name": "볶음짜장면", "cat": "중식", "emoji": "🍜", "time": 25, "kind": "면", "desc": "춘장을 기름에 볶아 향을 낸 뒤 면과 곁들여요.", "ings": ["면", "춘장", "양파", "돼지고기"]}, {"name": "새우볶음면", "cat": "중식", "emoji": "🍤", "time": 20, "kind": "면", "desc": "새우와 채소를 센 불에서 볶아 면과 섞어요.", "ings": ["새우", "면", "양배추", "간장"]}, {"name": "계란볶음밥", "cat": "중식", "emoji": "🍳", "time": 12, "kind": "볶음밥", "desc": "달걀을 먼저 익히고 밥알을 풀어 고슬하게 볶아요.", "ings": ["밥", "달걀", "대파", "간장"]}, {"name": "탕수육풍 돼지고기", "cat": "중식", "emoji": "🥩", "time": 35, "kind": "튀김", "desc": "돼지고기를 바삭하게 익히고 새콤달콤 소스를 곁들여요.", "ings": ["돼지고기", "전분", "식초", "설탕"]}, {"name": "깐풍기풍 닭고기", "cat": "중식", "emoji": "🍗", "time": 30, "kind": "볶음", "desc": "닭고기를 노릇하게 익힌 뒤 매콤한 소스에 버무려요.", "ings": ["닭고기", "전분", "마늘", "간장"]}, {"name": "고추잡채", "cat": "중식", "emoji": "🫑", "time": 20, "kind": "볶음", "desc": "재료를 가늘게 썰어 짧은 시간에 볶아 식감을 살려요.", "ings": ["돼지고기", "피망", "양파", "굴소스"]}, {"name": "청경채 굴소스볶음", "cat": "중식", "emoji": "🥬", "time": 10, "kind": "볶음", "desc": "청경채 줄기부터 볶고 잎은 마지막에 넣어요.", "ings": ["청경채", "마늘", "굴소스", "식용유"]}, {"name": "마늘 새우볶음", "cat": "중식", "emoji": "🍤", "time": 12, "kind": "볶음", "desc": "마늘 향을 낸 기름에 새우를 익혀 간단히 완성해요.", "ings": ["새우", "마늘", "버터", "후추"]}, {"name": "중화풍 가지볶음", "cat": "중식", "emoji": "🍆", "time": 20, "kind": "볶음", "desc": "가지를 먼저 부드럽게 익힌 뒤 양념과 버무려요.", "ings": ["가지", "대파", "마늘", "간장"]}, {"name": "완탕국", "cat": "중식", "emoji": "🥣", "time": 25, "kind": "국", "desc": "완탕을 끓는 육수에 익히고 간을 맞춰요.", "ings": ["완탕", "대파", "육수", "간장"]}, {"name": "중화풍 오이무침", "cat": "중식", "emoji": "🥒", "time": 10, "kind": "무침", "desc": "오이를 두드려 양념이 잘 배도록 무쳐요.", "ings": ["오이", "마늘", "식초", "간장"]}, {"name": "양장피풍 겨자냉채", "cat": "중식", "emoji": "🥗", "time": 25, "kind": "냉채", "desc": "재료를 가늘게 채 썰어 차갑게 식힌 뒤 소스와 곁들여요.", "ings": ["당면", "오이", "당근", "겨자소스"]}, {"name": "마늘 볶음밥", "cat": "중식", "emoji": "🍚", "time": 12, "kind": "볶음밥", "desc": "편마늘을 노릇하게 볶아 향을 밥에 입혀요.", "ings": ["밥", "마늘", "달걀", "대파"]}, {"name": "중화풍 닭고기 채소볶음", "cat": "중식", "emoji": "🥘", "time": 20, "kind": "볶음", "desc": "닭고기를 먼저 익히고 채소를 넣어 아삭하게 볶아요.", "ings": ["닭고기", "파프리카", "양파", "굴소스"]}, {"name": "해물짬뽕풍 국물면", "cat": "중식", "emoji": "🍜", "time": 30, "kind": "면", "desc": "해물과 채소를 볶아 향을 낸 뒤 국물을 끓여 면과 내요.", "ings": ["면", "새우", "오징어", "양배추"]}, {"name": "고기 만두국", "cat": "중식", "emoji": "🥟", "time": 20, "kind": "국", "desc": "육수를 끓여 만두를 익히고 고명을 더해요.", "ings": ["만두", "대파", "달걀", "육수"]}, {"name": "춘권풍 채소말이", "cat": "중식", "emoji": "🥟", "time": 25, "kind": "구이", "desc": "잘게 볶은 속재료를 피에 넣어 단단히 말아 익혀요.", "ings": ["춘권피", "양배추", "당근", "버섯"]}, {"name": "두부 채소덮밥", "cat": "중식", "emoji": "🍚", "time": 20, "kind": "덮밥", "desc": "두부와 채소를 소스에 볶아 따뜻한 밥 위에 얹어요.", "ings": ["두부", "버섯", "청경채", "밥"]}, {"name": "크림 파스타", "cat": "양식", "emoji": "🍝", "time": 20, "kind": "파스타", "desc": "면수로 농도를 맞춰 부드러운 크림소스를 완성해요.", "ings": ["파스타면", "생크림", "우유", "마늘"]}, {"name": "토마토 파스타", "cat": "양식", "emoji": "🍝", "time": 20, "kind": "파스타", "desc": "마늘과 양파를 볶아 토마토소스의 풍미를 살려요.", "ings": ["파스타면", "토마토소스", "마늘", "양파"]}, {"name": "알리오 올리오", "cat": "양식", "emoji": "🍝", "time": 18, "kind": "파스타", "desc": "마늘을 약불에서 향긋하게 익히고 면과 유화시켜요.", "ings": ["파스타면", "마늘", "올리브유", "페페론치노"]}, {"name": "로제 파스타", "cat": "양식", "emoji": "🍝", "time": 22, "kind": "파스타", "desc": "토마토와 크림을 섞어 부드럽고 진한 소스를 만들어요.", "ings": ["파스타면", "토마토소스", "생크림", "양파"]}, {"name": "바질 페스토 파스타", "cat": "양식", "emoji": "🌿", "time": 15, "kind": "파스타", "desc": "불을 줄인 뒤 페스토를 면에 고루 코팅해요.", "ings": ["파스타면", "바질페스토", "마늘", "치즈"]}, {"name": "미트소스 스파게티", "cat": "양식", "emoji": "🍝", "time": 35, "kind": "파스타", "desc": "고기를 볶고 토마토소스를 천천히 졸여 깊은 맛을 내요.", "ings": ["파스타면", "다진 소고기", "토마토", "양파"]}, {"name": "햄 치즈 샌드위치", "cat": "양식", "emoji": "🥪", "time": 10, "kind": "샌드위치", "desc": "빵에 소스를 얇게 바르고 속재료를 균형 있게 쌓아요.", "ings": ["식빵", "햄", "치즈", "양상추"]}, {"name": "에그마요 샌드위치", "cat": "양식", "emoji": "🥪", "time": 15, "kind": "샌드위치", "desc": "완숙 달걀을 으깨 부드러운 샐러드로 만들어요.", "ings": ["달걀", "식빵", "마요네즈", "후추"]}, {"name": "감자수프", "cat": "양식", "emoji": "🥣", "time": 30, "kind": "수프", "desc": "감자와 양파를 익혀 곱게 갈고 우유로 농도를 맞춰요.", "ings": ["감자", "양파", "우유", "버터"]}, {"name": "양송이수프", "cat": "양식", "emoji": "🍄", "time": 25, "kind": "수프", "desc": "버섯을 충분히 볶아 향을 낸 뒤 부드럽게 끓여요.", "ings": ["양송이버섯", "양파", "우유", "버터"]}, {"name": "토마토 리조또", "cat": "양식", "emoji": "🍅", "time": 30, "kind": "리조또", "desc": "따뜻한 육수를 조금씩 넣어 쌀을 천천히 익혀요.", "ings": ["쌀", "토마토소스", "양파", "치즈"]}, {"name": "버섯 크림 리조또", "cat": "양식", "emoji": "🍄", "time": 30, "kind": "리조또", "desc": "버섯을 볶아 향을 낸 뒤 쌀에 육수를 나눠 넣어요.", "ings": ["쌀", "버섯", "우유", "치즈"]}, {"name": "치킨 스테이크", "cat": "양식", "emoji": "🍗", "time": 25, "kind": "구이", "desc": "껍질 쪽부터 노릇하게 익히고 속까지 충분히 가열해요.", "ings": ["닭다리살", "마늘", "버터", "후추"]}, {"name": "함박스테이크", "cat": "양식", "emoji": "🍔", "time": 35, "kind": "구이", "desc": "반죽을 가볍게 치대 모양을 잡고 속까지 익혀요.", "ings": ["다진 소고기", "양파", "달걀", "빵가루"]}, {"name": "팬 스테이크", "cat": "양식", "emoji": "🥩", "time": 20, "kind": "구이", "desc": "고기 표면의 물기를 닦고 팬에서 양면을 고르게 익혀요.", "ings": ["소고기", "버터", "마늘", "후추"]}, {"name": "연어 크림구이", "cat": "양식", "emoji": "🐟", "time": 20, "kind": "구이", "desc": "연어를 익힌 뒤 레몬 향 크림소스를 곁들여요.", "ings": ["연어", "생크림", "레몬", "마늘"]}, {"name": "시저 샐러드", "cat": "양식", "emoji": "🥗", "time": 15, "kind": "샐러드", "desc": "채소 물기를 제거하고 먹기 직전에 드레싱을 버무려요.", "ings": ["로메인", "크루통", "치즈", "시저드레싱"]}, {"name": "그릭 샐러드", "cat": "양식", "emoji": "🥗", "time": 12, "kind": "샐러드", "desc": "채소를 큼직하게 썰어 치즈와 올리브를 곁들여요.", "ings": ["토마토", "오이", "페타치즈", "올리브"]}, {"name": "갈릭 버터 감자", "cat": "양식", "emoji": "🥔", "time": 25, "kind": "구이", "desc": "감자를 먼저 익히고 마늘버터에 겉면을 노릇하게 구워요.", "ings": ["감자", "버터", "마늘", "파슬리"]}, {"name": "수제 토마토 피자토스트", "cat": "양식", "emoji": "🍕", "time": 15, "kind": "토스트", "desc": "빵에 소스와 토핑을 올려 치즈가 녹을 때까지 구워요.", "ings": ["식빵", "토마토소스", "치즈", "양파"]}, {"name": "프렌치 토스트", "cat": "디저트", "emoji": "🍞", "time": 12, "kind": "토스트", "desc": "빵에 달걀물을 충분히 적셔 약불에서 촉촉하게 구워요.", "ings": ["식빵", "달걀", "우유", "버터"]}, {"name": "바나나 팬케이크", "cat": "디저트", "emoji": "🥞", "time": 15, "kind": "팬케이크", "desc": "바나나를 으깨 반죽에 섞고 작은 크기로 부쳐요.", "ings": ["바나나", "달걀", "밀가루", "우유"]}, {"name": "수플레 팬케이크", "cat": "디저트", "emoji": "🥞", "time": 30, "kind": "팬케이크", "desc": "머랭을 반죽에 나눠 섞어 낮은 열에서 천천히 익혀요.", "ings": ["달걀", "밀가루", "우유", "설탕"]}, {"name": "초코 머그케이크", "cat": "디저트", "emoji": "🍫", "time": 8, "kind": "케이크", "desc": "재료를 덩어리 없이 섞어 전자레인지용 컵에서 익혀요.", "ings": ["밀가루", "코코아", "우유", "설탕"]}, {"name": "딸기 요거트볼", "cat": "디저트", "emoji": "🍓", "time": 5, "kind": "디저트", "desc": "차가운 요거트에 과일과 그래놀라를 올려요.", "ings": ["딸기", "요거트", "그래놀라", "꿀"]}, {"name": "과일 생크림 샌드", "cat": "디저트", "emoji": "🍓", "time": 15, "kind": "디저트", "desc": "빵에 휘핑크림을 펴고 물기 제거한 과일을 넣어요.", "ings": ["식빵", "생크림", "딸기", "키위"]}, {"name": "우유 푸딩", "cat": "디저트", "emoji": "🍮", "time": 20, "kind": "푸딩", "desc": "재료를 부드럽게 섞어 체에 거른 뒤 중탕으로 익혀요.", "ings": ["우유", "달걀", "설탕", "바닐라"]}, {"name": "초코 브라우니", "cat": "디저트", "emoji": "🍫", "time": 35, "kind": "베이킹", "desc": "녹인 초콜릿과 버터에 달걀과 가루 재료를 섞어 구워요.", "ings": ["초콜릿", "버터", "달걀", "밀가루"]}, {"name": "레몬 파운드케이크", "cat": "디저트", "emoji": "🍋", "time": 50, "kind": "베이킹", "desc": "실온 재료를 크림화해 섞고 가운데까지 익도록 구워요.", "ings": ["밀가루", "버터", "달걀", "레몬"]}, {"name": "시나몬 프렌치토스트", "cat": "디저트", "emoji": "🍞", "time": 15, "kind": "토스트", "desc": "달걀물에 시나몬을 더해 빵을 노릇하게 구워요.", "ings": ["식빵", "달걀", "우유", "시나몬"]}, {"name": "고구마 맛탕", "cat": "디저트", "emoji": "🍠", "time": 25, "kind": "간식", "desc": "고구마를 익혀 겉면에 끈적한 시럽을 얇게 입혀요.", "ings": ["고구마", "설탕", "식용유", "물엿"]}, {"name": "군고구마", "cat": "디저트", "emoji": "🍠", "time": 40, "kind": "간식", "desc": "크기가 비슷한 고구마를 씻어 속까지 부드럽게 익혀요.", "ings": ["고구마"]}, {"name": "그래놀라 요거트", "cat": "디저트", "emoji": "🥣", "time": 5, "kind": "디저트", "desc": "요거트 위에 바삭한 그래놀라와 과일을 올려요.", "ings": ["그릭요거트", "그래놀라", "바나나", "꿀"]}, {"name": "초코 바나나 아이스", "cat": "디저트", "emoji": "🍌", "time": 10, "kind": "디저트", "desc": "바나나를 차갑게 준비하고 녹인 초콜릿과 곁들여요.", "ings": ["바나나", "초콜릿", "우유", "견과류"]}, {"name": "딸기 스무디", "cat": "디저트", "emoji": "🥤", "time": 5, "kind": "음료", "desc": "재료를 믹서에 넣고 부드럽게 갈아 바로 마셔요.", "ings": ["딸기", "우유", "요거트", "꿀"]}, {"name": "망고 라씨", "cat": "디저트", "emoji": "🥭", "time": 5, "kind": "음료", "desc": "망고와 요거트를 곱게 갈아 차갑게 즐겨요.", "ings": ["망고", "요거트", "우유", "꿀"]}, {"name": "에그타르트풍 토스트", "cat": "디저트", "emoji": "🥧", "time": 18, "kind": "토스트", "desc": "달걀 커스터드를 만들어 빵 위에 붓고 오븐에 익혀요.", "ings": ["식빵", "달걀", "우유", "설탕"]}, {"name": "오트밀 쿠키", "cat": "디저트", "emoji": "🍪", "time": 25, "kind": "베이킹", "desc": "으깬 바나나와 오트밀을 섞어 납작하게 구워요.", "ings": ["오트밀", "바나나", "초콜릿", "계피"]}, {"name": "코코아 핫초코", "cat": "디저트", "emoji": "☕", "time": 8, "kind": "음료", "desc": "코코아를 소량의 따뜻한 우유에 먼저 풀고 나머지를 섞어요.", "ings": ["우유", "코코아", "초콜릿", "설탕"]}, {"name": "레몬 셔벗", "cat": "디저트", "emoji": "🍋", "time": 15, "kind": "디저트", "desc": "레몬즙과 시럽을 섞어 얼리며 중간중간 포크로 긁어줘요.", "ings": ["레몬", "물", "설탕"]}];
+
+// 안전한 저장소 (샌드박스 환경 완전 대응)
+const SafeStorage = (function() {
+  let available = false;
+  try {
+    const test = '__storage_test__';
+    localStorage.setItem(test, test);
+    localStorage.removeItem(test);
+    available = true;
+  } catch (e) {
+    available = false;
+  }
+  return {
+    get(key, fallback) {
+      if (!available) return fallback;
+      try {
+        const v = localStorage.getItem(key);
+        return v ? JSON.parse(v) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    },
+    set(key, value) {
+      if (!available) return;
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        console.warn('저장 실패:', e);
+      }
+    }
+  };
+})();
+const raw=[{"name": "김치찌개", "cat": "한식", "emoji": "🍲", "time": 30, "kind": "찌개", "desc": "익은 김치와 돼지고기를 먼저 볶아 감칠맛을 끌어내는 집밥 찌개.", "ings": ["김치", "돼지고기", "두부", "양파"]}, {"name": "된장찌개", "cat": "한식", "emoji": "🍲", "time": 25, "kind": "찌개", "desc": "된장의 구수함에 채소와 두부를 더한 기본 찌개.", "ings": ["된장", "두부", "애호박", "양파"]}, {"name": "순두부찌개", "cat": "한식", "emoji": "🥘", "time": 20, "kind": "찌개", "desc": "부드러운 순두부와 얼큰한 국물이 어울리는 메뉴.", "ings": ["순두부", "달걀", "대파", "고춧가루"]}, {"name": "부대찌개", "cat": "한식", "emoji": "🍲", "time": 30, "kind": "찌개", "desc": "햄과 김치, 채소를 한 냄비에 끓여 나눠 먹는 메뉴.", "ings": ["햄", "소시지", "김치", "두부"]}, {"name": "미역국", "cat": "한식", "emoji": "🥣", "time": 35, "kind": "국", "desc": "불린 미역을 볶아 깊은 맛을 내는 따뜻한 국.", "ings": ["미역", "소고기", "국간장", "참기름"]}, {"name": "소고기뭇국", "cat": "한식", "emoji": "🥣", "time": 35, "kind": "국", "desc": "무의 시원한 단맛과 소고기의 감칠맛이 나는 맑은 국.", "ings": ["소고기", "무", "대파", "국간장"]}, {"name": "콩나물국", "cat": "한식", "emoji": "🥣", "time": 15, "kind": "국", "desc": "아삭한 콩나물로 빠르게 끓이는 담백한 국.", "ings": ["콩나물", "대파", "마늘", "국간장"]}, {"name": "떡국", "cat": "한식", "emoji": "🍜", "time": 20, "kind": "국", "desc": "쫄깃한 떡과 고명을 올려 완성하는 한 그릇.", "ings": ["떡국떡", "달걀", "대파", "국간장"]}, {"name": "김치볶음밥", "cat": "한식", "emoji": "🍚", "time": 15, "kind": "볶음밥", "desc": "김치를 충분히 볶아 밥알에 맛을 입히는 볶음밥.", "ings": ["김치", "밥", "대파", "달걀"]}, {"name": "새우볶음밥", "cat": "한식", "emoji": "🍤", "time": 15, "kind": "볶음밥", "desc": "탱글한 새우와 고슬한 밥을 함께 볶는 메뉴.", "ings": ["새우", "밥", "달걀", "대파"]}, {"name": "불고기덮밥", "cat": "한식", "emoji": "🍚", "time": 25, "kind": "덮밥", "desc": "달큰한 간장 양념 소고기를 밥 위에 얹는 덮밥.", "ings": ["소고기", "양파", "간장", "밥"]}, {"name": "제육볶음", "cat": "한식", "emoji": "🥘", "time": 25, "kind": "볶음", "desc": "매콤달콤한 양념이 고기에 배도록 볶는 반찬.", "ings": ["돼지고기", "양파", "고추장", "대파"]}, {"name": "오징어볶음", "cat": "한식", "emoji": "🦑", "time": 20, "kind": "볶음", "desc": "오징어를 짧고 빠르게 볶아 부드럽게 즐기는 메뉴.", "ings": ["오징어", "양파", "고추장", "대파"]}, {"name": "닭갈비", "cat": "한식", "emoji": "🍗", "time": 30, "kind": "볶음", "desc": "채소와 닭고기를 매콤한 양념에 볶아내는 메뉴.", "ings": ["닭고기", "양배추", "고구마", "고추장"]}, {"name": "간장찜닭", "cat": "한식", "emoji": "🍗", "time": 40, "kind": "찜", "desc": "간장 양념이 닭고기와 채소에 스며들도록 졸이는 요리.", "ings": ["닭고기", "감자", "당근", "간장"]}, {"name": "계란말이", "cat": "한식", "emoji": "🍳", "time": 12, "kind": "부침", "desc": "잘게 썬 채소를 넣고 약불에서 차근차근 말아내요.", "ings": ["달걀", "대파", "당근", "소금"]}, {"name": "감자전", "cat": "한식", "emoji": "🥔", "time": 20, "kind": "전", "desc": "감자의 전분을 활용해 가장자리를 바삭하게 부치는 전.", "ings": ["감자", "소금", "식용유", "양파"]}, {"name": "애호박전", "cat": "한식", "emoji": "🥒", "time": 15, "kind": "전", "desc": "얇게 썬 애호박에 가볍게 옷을 입혀 부치는 전.", "ings": ["애호박", "달걀", "밀가루", "소금"]}, {"name": "두부조림", "cat": "한식", "emoji": "🧈", "time": 20, "kind": "조림", "desc": "노릇하게 구운 두부에 짭조름한 양념을 배게 해요.", "ings": ["두부", "간장", "대파", "고춧가루"]}, {"name": "잡채", "cat": "한식", "emoji": "🍜", "time": 35, "kind": "볶음", "desc": "재료를 따로 볶아 당면과 양념에 고루 버무리는 요리.", "ings": ["당면", "시금치", "당근", "간장"]}, {"name": "일본식 오므라이스", "cat": "일식", "emoji": "🍛", "time": 25, "kind": "덮밥", "desc": "케첩 볶음밥에 촉촉한 달걀을 덮어 완성해요.", "ings": ["밥", "달걀", "양파", "케첩"]}, {"name": "가츠동", "cat": "일식", "emoji": "🍱", "time": 25, "kind": "덮밥", "desc": "바삭하게 익힌 돈카츠에 양파 달걀 소스를 곁들여요.", "ings": ["돈카츠", "밥", "달걀", "양파"]}, {"name": "규동", "cat": "일식", "emoji": "🍚", "time": 20, "kind": "덮밥", "desc": "얇은 소고기와 양파를 달큰한 국물에 익혀 밥에 얹어요.", "ings": ["소고기", "양파", "밥", "간장"]}, {"name": "오야코동", "cat": "일식", "emoji": "🍚", "time": 20, "kind": "덮밥", "desc": "닭고기와 양파를 익힌 뒤 달걀을 부드럽게 더해요.", "ings": ["닭고기", "달걀", "양파", "밥"]}, {"name": "연어덮밥", "cat": "일식", "emoji": "🍣", "time": 15, "kind": "덮밥", "desc": "신선한 재료를 위생적으로 준비해 밥과 곁들이는 덮밥.", "ings": ["연어", "밥", "오이", "간장"]}, {"name": "참치마요덮밥", "cat": "일식", "emoji": "🍚", "time": 10, "kind": "덮밥", "desc": "참치와 마요네즈를 섞어 간편하게 완성하는 한 그릇.", "ings": ["참치", "밥", "마요네즈", "김"]}, {"name": "야키소바", "cat": "일식", "emoji": "🍜", "time": 20, "kind": "볶음면", "desc": "채소와 면을 소스에 빠르게 볶아내는 일본식 볶음면.", "ings": ["볶음면", "양배추", "당근", "돼지고기"]}, {"name": "간장버터우동", "cat": "일식", "emoji": "🍜", "time": 12, "kind": "면", "desc": "쫄깃한 우동에 버터와 간장을 더해 고소하게 만들어요.", "ings": ["우동면", "간장", "버터", "대파"]}, {"name": "카레라이스", "cat": "일식", "emoji": "🍛", "time": 35, "kind": "카레", "desc": "채소를 충분히 볶고 카레를 풀어 부드럽게 끓여요.", "ings": ["카레", "감자", "당근", "양파"]}, {"name": "미소된장국", "cat": "일식", "emoji": "🥣", "time": 10, "kind": "국", "desc": "미소를 마지막에 풀어 향을 살리는 맑은 국.", "ings": ["미소된장", "두부", "미역", "대파"]}, {"name": "타마고산도", "cat": "일식", "emoji": "🥪", "time": 15, "kind": "샌드위치", "desc": "폭신한 달걀 샐러드를 식빵 사이에 채워요.", "ings": ["식빵", "달걀", "마요네즈", "소금"]}, {"name": "오코노미야키", "cat": "일식", "emoji": "🥞", "time": 25, "kind": "부침", "desc": "잘게 썬 양배추 반죽을 도톰하게 부쳐요.", "ings": ["양배추", "달걀", "밀가루", "대파"]}, {"name": "야키토리풍 닭꼬치", "cat": "일식", "emoji": "🍢", "time": 25, "kind": "구이", "desc": "닭고기와 대파를 번갈아 꽂아 양념을 발라 익혀요.", "ings": ["닭고기", "대파", "간장", "설탕"]}, {"name": "새우튀김덮밥", "cat": "일식", "emoji": "🍤", "time": 25, "kind": "덮밥", "desc": "새우를 바삭하게 익혀 밥과 소스를 곁들여요.", "ings": ["새우", "밥", "달걀", "튀김가루"]}, {"name": "냉우동", "cat": "일식", "emoji": "🍜", "time": 15, "kind": "면", "desc": "차갑게 식힌 면에 시원한 간장 육수를 부어요.", "ings": ["우동면", "오이", "김", "쯔유"]}, {"name": "일본식 계란찜", "cat": "일식", "emoji": "🥚", "time": 20, "kind": "찜", "desc": "달걀물을 고운 체에 내려 약한 열로 부드럽게 익혀요.", "ings": ["달걀", "물", "소금", "표고버섯"]}, {"name": "연어 데리야끼", "cat": "일식", "emoji": "🐟", "time": 20, "kind": "구이", "desc": "연어를 익힌 뒤 데리야끼 소스를 윤기 나게 졸여요.", "ings": ["연어", "간장", "맛술", "설탕"]}, {"name": "소고기 야끼니쿠 덮밥", "cat": "일식", "emoji": "🥩", "time": 20, "kind": "덮밥", "desc": "얇은 소고기를 구워 달큰한 소스와 밥에 곁들여요.", "ings": ["소고기", "밥", "양파", "간장"]}, {"name": "김초밥", "cat": "일식", "emoji": "🍙", "time": 30, "kind": "초밥", "desc": "간을 한 밥과 채소를 김에 단단히 말아 썰어요.", "ings": ["밥", "김", "오이", "당근"]}, {"name": "나폴리탄 스파게티", "cat": "일식", "emoji": "🍝", "time": 20, "kind": "면", "desc": "케첩과 채소를 볶아 면에 버무리는 일본식 파스타.", "ings": ["파스타면", "소시지", "양파", "케첩"]}, {"name": "토마토 달걀볶음", "cat": "중식", "emoji": "🍅", "time": 12, "kind": "볶음", "desc": "토마토의 산뜻함과 폭신한 달걀을 함께 볶아요.", "ings": ["토마토", "달걀", "대파", "소금"]}, {"name": "마파두부", "cat": "중식", "emoji": "🌶️", "time": 20, "kind": "볶음", "desc": "두부가 부서지지 않게 소스에 살살 섞어 졸여요.", "ings": ["두부", "다진 돼지고기", "대파", "마파소스"]}, {"name": "볶음짜장면", "cat": "중식", "emoji": "🍜", "time": 25, "kind": "면", "desc": "춘장을 기름에 볶아 향을 낸 뒤 면과 곁들여요.", "ings": ["면", "춘장", "양파", "돼지고기"]}, {"name": "새우볶음면", "cat": "중식", "emoji": "🍤", "time": 20, "kind": "면", "desc": "새우와 채소를 센 불에서 볶아 면과 섞어요.", "ings": ["새우", "면", "양배추", "간장"]}, {"name": "계란볶음밥", "cat": "중식", "emoji": "🍳", "time": 12, "kind": "볶음밥", "desc": "달걀을 먼저 익히고 밥알을 풀어 고슬하게 볶아요.", "ings": ["밥", "달걀", "대파", "간장"]}, {"name": "탕수육풍 돼지고기", "cat": "중식", "emoji": "🥩", "time": 35, "kind": "튀김", "desc": "돼지고기를 바삭하게 익히고 새콤달콤 소스를 곁들여요.", "ings": ["돼지고기", "전분", "식초", "설탕"]}, {"name": "깐풍기풍 닭고기", "cat": "중식", "emoji": "🍗", "time": 30, "kind": "볶음", "desc": "닭고기를 노릇하게 익힌 뒤 매콤한 소스에 버무려요.", "ings": ["닭고기", "전분", "마늘", "간장"]}, {"name": "고추잡채", "cat": "중식", "emoji": "🫑", "time": 20, "kind": "볶음", "desc": "재료를 가늘게 썰어 짧은 시간에 볶아 식감을 살려요.", "ings": ["돼지고기", "피망", "양파", "굴소스"]}, {"name": "청경채 굴소스볶음", "cat": "중식", "emoji": "🥬", "time": 10, "kind": "볶음", "desc": "청경채 줄기부터 볶고 잎은 마지막에 넣어요.", "ings": ["청경채", "마늘", "굴소스", "식용유"]}, {"name": "마늘 새우볶음", "cat": "중식", "emoji": "🍤", "time": 12, "kind": "볶음", "desc": "마늘 향을 낸 기름에 새우를 익혀 간단히 완성해요.", "ings": ["새우", "마늘", "버터", "후추"]}, {"name": "중화풍 가지볶음", "cat": "중식", "emoji": "🍆", "time": 20, "kind": "볶음", "desc": "가지를 먼저 부드럽게 익힌 뒤 양념과 버무려요.", "ings": ["가지", "대파", "마늘", "간장"]}, {"name": "완탕국", "cat": "중식", "emoji": "🥣", "time": 25, "kind": "국", "desc": "완탕을 끓는 육수에 익히고 간을 맞춰요.", "ings": ["완탕", "대파", "육수", "간장"]}, {"name": "중화풍 오이무침", "cat": "중식", "emoji": "🥒", "time": 10, "kind": "무침", "desc": "오이를 두드려 양념이 잘 배도록 무쳐요.", "ings": ["오이", "마늘", "식초", "간장"]}, {"name": "양장피풍 겨자냉채", "cat": "중식", "emoji": "🥗", "time": 25, "kind": "냉채", "desc": "재료를 가늘게 채 썰어 차갑게 식힌 뒤 소스와 곁들여요.", "ings": ["당면", "오이", "당근", "겨자소스"]}, {"name": "마늘 볶음밥", "cat": "중식", "emoji": "🍚", "time": 12, "kind": "볶음밥", "desc": "편마늘을 노릇하게 볶아 향을 밥에 입혀요.", "ings": ["밥", "마늘", "달걀", "대파"]}, {"name": "중화풍 닭고기 채소볶음", "cat": "중식", "emoji": "🥘", "time": 20, "kind": "볶음", "desc": "닭고기를 먼저 익히고 채소를 넣어 아삭하게 볶아요.", "ings": ["닭고기", "파프리카", "양파", "굴소스"]}, {"name": "해물짬뽕풍 국물면", "cat": "중식", "emoji": "🍜", "time": 30, "kind": "면", "desc": "해물과 채소를 볶아 향을 낸 뒤 국물을 끓여 면과 내요.", "ings": ["면", "새우", "오징어", "양배추"]}, {"name": "고기 만두국", "cat": "중식", "emoji": "🥟", "time": 20, "kind": "국", "desc": "육수를 끓여 만두를 익히고 고명을 더해요.", "ings": ["만두", "대파", "달걀", "육수"]}, {"name": "춘권풍 채소말이", "cat": "중식", "emoji": "🥟", "time": 25, "kind": "구이", "desc": "잘게 볶은 속재료를 피에 넣어 단단히 말아 익혀요.", "ings": ["춘권피", "양배추", "당근", "버섯"]}, {"name": "두부 채소덮밥", "cat": "중식", "emoji": "🍚", "time": 20, "kind": "덮밥", "desc": "두부와 채소를 소스에 볶아 따뜻한 밥 위에 얹어요.", "ings": ["두부", "버섯", "청경채", "밥"]}, {"name": "크림 파스타", "cat": "양식", "emoji": "🍝", "time": 20, "kind": "파스타", "desc": "면수로 농도를 맞춰 부드러운 크림소스를 완성해요.", "ings": ["파스타면", "생크림", "우유", "마늘"]}, {"name": "토마토 파스타", "cat": "양식", "emoji": "🍝", "time": 20, "kind": "파스타", "desc": "마늘과 양파를 볶아 토마토소스의 풍미를 살려요.", "ings": ["파스타면", "토마토소스", "마늘", "양파"]}, {"name": "알리오 올리오", "cat": "양식", "emoji": "🍝", "time": 18, "kind": "파스타", "desc": "마늘을 약불에서 향긋하게 익히고 면과 유화시켜요.", "ings": ["파스타면", "마늘", "올리브유", "페페론치노"]}, {"name": "로제 파스타", "cat": "양식", "emoji": "🍝", "time": 22, "kind": "파스타", "desc": "토마토와 크림을 섞어 부드럽고 진한 소스를 만들어요.", "ings": ["파스타면", "토마토소스", "생크림", "양파"]}, {"name": "바질 페스토 파스타", "cat": "양식", "emoji": "🌿", "time": 15, "kind": "파스타", "desc": "불을 줄인 뒤 페스토를 면에 고루 코팅해요.", "ings": ["파스타면", "바질페스토", "마늘", "치즈"]}, {"name": "미트소스 스파게티", "cat": "양식", "emoji": "🍝", "time": 35, "kind": "파스타", "desc": "고기를 볶고 토마토소스를 천천히 졸여 깊은 맛을 내요.", "ings": ["파스타면", "다진 소고기", "토마토", "양파"]}, {"name": "햄 치즈 샌드위치", "cat": "양식", "emoji": "🥪", "time": 10, "kind": "샌드위치", "desc": "빵에 소스를 얇게 바르고 속재료를 균형 있게 쌓아요.", "ings": ["식빵", "햄", "치즈", "양상추"]}, {"name": "에그마요 샌드위치", "cat": "양식", "emoji": "🥪", "time": 15, "kind": "샌드위치", "desc": "완숙 달걀을 으깨 부드러운 샐러드로 만들어요.", "ings": ["달걀", "식빵", "마요네즈", "후추"]}, {"name": "감자수프", "cat": "양식", "emoji": "🥣", "time": 30, "kind": "수프", "desc": "감자와 양파를 익혀 곱게 갈고 우유로 농도를 맞춰요.", "ings": ["감자", "양파", "우유", "버터"]}, {"name": "양송이수프", "cat": "양식", "emoji": "🍄", "time": 25, "kind": "수프", "desc": "버섯을 충분히 볶아 향을 낸 뒤 부드럽게 끓여요.", "ings": ["양송이버섯", "양파", "우유", "버터"]}, {"name": "토마토 리조또", "cat": "양식", "emoji": "🍅", "time": 30, "kind": "리조또", "desc": "따뜻한 육수를 조금씩 넣어 쌀을 천천히 익혀요.", "ings": ["쌀", "토마토소스", "양파", "치즈"]}, {"name": "버섯 크림 리조또", "cat": "양식", "emoji": "🍄", "time": 30, "kind": "리조또", "desc": "버섯을 볶아 향을 낸 뒤 쌀에 육수를 나눠 넣어요.", "ings": ["쌀", "버섯", "우유", "치즈"]}, {"name": "치킨 스테이크", "cat": "양식", "emoji": "🍗", "time": 25, "kind": "구이", "desc": "껍질 쪽부터 노릇하게 익히고 속까지 충분히 가열해요.", "ings": ["닭다리살", "마늘", "버터", "후추"]}, {"name": "함박스테이크", "cat": "양식", "emoji": "🍔", "time": 35, "kind": "구이", "desc": "반죽을 가볍게 치대 모양을 잡고 속까지 익혀요.", "ings": ["다진 소고기", "양파", "달걀", "빵가루"]}, {"name": "팬 스테이크", "cat": "양식", "emoji": "🥩", "time": 20, "kind": "구이", "desc": "고기 표면의 물기를 닦고 팬에서 양면을 고르게 익혀요.", "ings": ["소고기", "버터", "마늘", "후추"]}, {"name": "연어 크림구이", "cat": "양식", "emoji": "🐟", "time": 20, "kind": "구이", "desc": "연어를 익힌 뒤 레몬 향 크림소스를 곁들여요.", "ings": ["연어", "생크림", "레몬", "마늘"]}, {"name": "시저 샐러드", "cat": "양식", "emoji": "🥗", "time": 15, "kind": "샐러드", "desc": "채소 물기를 제거하고 먹기 직전에 드레싱을 버무려요.", "ings": ["로메인", "크루통", "치즈", "시저드레싱"]}, {"name": "그릭 샐러드", "cat": "양식", "emoji": "🥗", "time": 12, "kind": "샐러드", "desc": "채소를 큼직하게 썰어 치즈와 올리브를 곁들여요.", "ings": ["토마토", "오이", "페타치즈", "올리브"]}, {"name": "갈릭 버터 감자", "cat": "양식", "emoji": "🥔", "time": 25, "kind": "구이", "desc": "감자를 먼저 익히고 마늘버터에 겉면을 노릇하게 구워요.", "ings": ["감자", "버터", "마늘", "파슬리"]}, {"name": "수제 토마토 피자토스트", "cat": "양식", "emoji": "🍕", "time": 15, "kind": "토스트", "desc": "빵에 소스와 토핑을 올려 치즈가 녹을 때까지 구워요.", "ings": ["식빵", "토마토소스", "치즈", "양파"]}, {"name": "프렌치 토스트", "cat": "디저트", "emoji": "🍞", "time": 12, "kind": "토스트", "desc": "빵에 달걀물을 충분히 적셔 약불에서 촉촉하게 구워요.", "ings": ["식빵", "달걀", "우유", "버터"]}, {"name": "바나나 팬케이크", "cat": "디저트", "emoji": "🥞", "time": 15, "kind": "팬케이크", "desc": "바나나를 으깨 반죽에 섞고 작은 크기로 부쳐요.", "ings": ["바나나", "달걀", "밀가루", "우유"]}, {"name": "수플레 팬케이크", "cat": "디저트", "emoji": "🥞", "time": 30, "kind": "팬케이크", "desc": "머랭을 반죽에 나눠 섞어 낮은 열에서 천천히 익혀요.", "ings": ["달걀", "밀가루", "우유", "설탕"]}, {"name": "초코 머그케이크", "cat": "디저트", "emoji": "🍫", "time": 8, "kind": "케이크", "desc": "재료를 덩어리 없이 섞어 전자레인지용 컵에서 익혀요.", "ings": ["밀가루", "코코아", "우유", "설탕"]}, {"name": "딸기 요거트볼", "cat": "디저트", "emoji": "🍓", "time": 5, "kind": "디저트", "desc": "차가운 요거트에 과일과 그래놀라를 올려요.", "ings": ["딸기", "요거트", "그래놀라", "꿀"]}, {"name": "과일 생크림 샌드", "cat": "디저트", "emoji": "🍓", "time": 15, "kind": "디저트", "desc": "빵에 휘핑크림을 펴고 물기 제거한 과일을 넣어요.", "ings": ["식빵", "생크림", "딸기", "키위"]}, {"name": "우유 푸딩", "cat": "디저트", "emoji": "🍮", "time": 20, "kind": "푸딩", "desc": "재료를 부드럽게 섞어 체에 거른 뒤 중탕으로 익혀요.", "ings": ["우유", "달걀", "설탕", "바닐라"]}, {"name": "초코 브라우니", "cat": "디저트", "emoji": "🍫", "time": 35, "kind": "베이킹", "desc": "녹인 초콜릿과 버터에 달걀과 가루 재료를 섞어 구워요.", "ings": ["초콜릿", "버터", "달걀", "밀가루"]}, {"name": "레몬 파운드케이크", "cat": "디저트", "emoji": "🍋", "time": 50, "kind": "베이킹", "desc": "실온 재료를 크림화해 섞고 가운데까지 익도록 구워요.", "ings": ["밀가루", "버터", "달걀", "레몬"]}, {"name": "시나몬 프렌치토스트", "cat": "디저트", "emoji": "🍞", "time": 15, "kind": "토스트", "desc": "달걀물에 시나몬을 더해 빵을 노릇하게 구워요.", "ings": ["식빵", "달걀", "우유", "시나몬"]}, {"name": "고구마 맛탕", "cat": "디저트", "emoji": "🍠", "time": 25, "kind": "간식", "desc": "고구마를 익혀 겉면에 끈적한 시럽을 얇게 입혀요.", "ings": ["고구마", "설탕", "식용유", "물엿"]}, {"name": "군고구마", "cat": "디저트", "emoji": "🍠", "time": 40, "kind": "간식", "desc": "크기가 비슷한 고구마를 씻어 속까지 부드럽게 익혀요.", "ings": ["고구마"]}, {"name": "그래놀라 요거트", "cat": "디저트", "emoji": "🥣", "time": 5, "kind": "디저트", "desc": "요거트 위에 바삭한 그래놀라와 과일을 올려요.", "ings": ["그릭요거트", "그래놀라", "바나나", "꿀"]}, {"name": "초코 바나나 아이스", "cat": "디저트", "emoji": "🍌", "time": 10, "kind": "디저트", "desc": "바나나를 차갑게 준비하고 녹인 초콜릿과 곁들여요.", "ings": ["바나나", "초콜릿", "우유", "견과류"]}, {"name": "딸기 스무디", "cat": "디저트", "emoji": "🥤", "time": 5, "kind": "음료", "desc": "재료를 믹서에 넣고 부드럽게 갈아 바로 마셔요.", "ings": ["딸기", "우유", "요거트", "꿀"]}, {"name": "망고 라씨", "cat": "디저트", "emoji": "🥭", "time": 5, "kind": "음료", "desc": "망고와 요거트를 곱게 갈아 차갑게 즐겨요.", "ings": ["망고", "요거트", "우유", "꿀"]}, {"name": "에그타르트풍 토스트", "cat": "디저트", "emoji": "🥧", "time": 18, "kind": "토스트", "desc": "달걀 커스터드를 만들어 빵 위에 붓고 오븐에 익혀요.", "ings": ["식빵", "달걀", "우유", "설탕"]}, {"name": "오트밀 쿠키", "cat": "디저트", "emoji": "🍪", "time": 25, "kind": "베이킹", "desc": "으깬 바나나와 오트밀을 섞어 납작하게 구워요.", "ings": ["오트밀", "바나나", "초콜릿", "계피"]}, {"name": "코코아 핫초코", "cat": "디저트", "emoji": "☕", "time": 8, "kind": "음료", "desc": "코코아를 소량의 따뜻한 우유에 먼저 풀고 나머지를 섞어요.", "ings": ["우유", "코코아", "초콜릿", "설탕"]}, {"name": "레몬 셔벗", "cat": "디저트", "emoji": "🍋", "time": 15, "kind": "디저트", "desc": "레몬즙과 시럽을 섞어 얼리며 중간중간 포크로 긁어줘요.", "ings": ["레몬", "물", "설탕"]}
+,{"name":"시금치무침","cat":"반찬","emoji":"🥬","time":10,"kind":"무침","desc":"데친 시금치에 참기름과 마늘로 고소하게 무친 기본 나물.","ings":["시금치","마늘","참기름","소금"]}
+,{"name":"콩나물무침","cat":"반찬","emoji":"🌱","time":10,"kind":"무침","desc":"아삭한 콩나물에 고춧가루를 살짝 넣어 매콤하게.","ings":["콩나물","고춧가루","마늘","참기름"]}
+,{"name":"오이무침","cat":"반찬","emoji":"🥒","time":8,"kind":"무침","desc":"얇게 썬 오이에 식초와 고춧가루로 상큼하게.","ings":["오이","고춧가루","식초","설탕"]}
+,{"name":"무생채","cat":"반찬","emoji":"🥕","time":10,"kind":"무침","desc":"채 썬 무를 고춧가루 양념에 버무린 아삭한 반찬.","ings":["무","고춧가루","식초","설탕"]}
+,{"name":"멸치볶음","cat":"반찬","emoji":"🐟","time":15,"kind":"볶음","desc":"멸치와 견과류를 달콤짭짤하게 볶은 밑반찬.","ings":["멸치","견과류","간장","설탕"]}
+,{"name":"어묵볶음","cat":"반찬","emoji":"🍢","time":15,"kind":"볶음","desc":"어묵과 채소를 간장 양념에 볶은 인기 반찬.","ings":["어묵","양파","대파","간장"]}
+,{"name":"감자조림","cat":"반찬","emoji":"🥔","time":25,"kind":"조림","desc":"감자에 간장 양념이 배도록 조린 반찬.","ings":["감자","간장","설탕","대파"]}
+,{"name":"계란장조림","cat":"반찬","emoji":"🥚","time":30,"kind":"조림","desc":"완숙 달걀을 간장 국물에 조린 든든한 반찬.","ings":["달걀","간장","설탕","마늘"]}
+,{"name":"두부조림","cat":"반찬","emoji":"🧈","time":20,"kind":"조림","desc":"노릇하게 구운 두부에 양념을 입힌 반찬.","ings":["두부","간장","고춧가루","대파"]}
+,{"name":"미역줄기볶음","cat":"반찬","emoji":"🌿","time":15,"kind":"볶음","desc":"미역줄기를 들기름에 볶아 고소한 반찬.","ings":["미역줄기","들기름","마늘","간장"]}
+,{"name":"가지나물","cat":"반찬","emoji":"🍆","time":15,"kind":"무침","desc":"찐 가지를 양념에 무친 부드러운 나물.","ings":["가지","고추장","참기름","마늘"]}
+,{"name":"도라지무침","cat":"반찬","emoji":"🥕","time":15,"kind":"무침","desc":"쓴맛을 제거한 도라지를 고춧가루 양념에.","ings":["도라지","고춧가루","참기름","설탕"]}
+,{"name":"고사리나물","cat":"반찬","emoji":"🌿","time":20,"kind":"무침","desc":"불린 고사리를 볶아 무친 전통 나물.","ings":["고사리","간장","참기름","마늘"]}
+,{"name":"취나물무침","cat":"반찬","emoji":"🥬","time":10,"kind":"무침","desc":"데친 취나물에 들기름을 넣어 향긋하게.","ings":["취나물","들기름","마늘","소금"]}
+,{"name":"배추겉절이","cat":"반찬","emoji":"🥬","time":15,"kind":"무침","desc":"배추를 양념에 무쳐 바로 먹는 겉절이.","ings":["배추","고춧가루","마늘","액젓"]}
+,{"name":"무말랭이무침","cat":"반찬","emoji":"🥕","time":10,"kind":"무침","desc":"불린 무말랭이를 고춧가루에 무친 반찬.","ings":["무말랭이","고춧가루","참기름","설탕"]}
+,{"name":"콩자반","cat":"반찬","emoji":"🫘","time":40,"kind":"조림","desc":"검은콩을 간장에 조린 달콤한 밑반찬.","ings":["검은콩","간장","설탕","물"]}
+,{"name":"오징어채볶음","cat":"반찬","emoji":"🦑","time":15,"kind":"볶음","desc":"오징어채를 매콤하게 볶은 반찬.","ings":["오징어채","고추장","양파","참기름"]}
+,{"name":"김자반","cat":"반찬","emoji":"🍙","time":10,"kind":"볶음","desc":"김을 깨와 함께 볶아 고소한 반찬.","ings":["김","깨","참기름","소금"]}
+,{"name":"애호박볶음","cat":"반찬","emoji":"🥒","time":15,"kind":"볶음","desc":"애호박과 양파를 새우젓에 볶은 반찬.","ings":["애호박","양파","새우젓","대파"]}
+,{"name":"당근채볶음","cat":"반찬","emoji":"🥕","time":10,"kind":"볶음","desc":"채 썬 당근을 참기름에 볶아 달콤하게.","ings":["당근","참기름","소금","설탕"]}
+,{"name":"버섯볶음","cat":"반찬","emoji":"🍄","time":12,"kind":"볶음","desc":"표고·팽이버섯을 간장에 볶은 반찬.","ings":["버섯","간장","마늘","참기름"]}
+,{"name":"숙주나물","cat":"반찬","emoji":"🌱","time":8,"kind":"무침","desc":"데친 숙주를 참기름에 무친 아삭한 나물.","ings":["숙주","참기름","마늘","소금"]}
+,{"name":"미나리무침","cat":"반찬","emoji":"🌿","time":10,"kind":"무침","desc":"미나리에 고추장 양념을 넣어 상큼하게.","ings":["미나리","고추장","식초","마늘"]}
+,{"name":"파무침","cat":"반찬","emoji":"🧅","time":8,"kind":"무침","desc":"쪽파나 대파를 고추장에 무친 반찬.","ings":["대파","고추장","식초","참기름"]}
+,{"name":"부추무침","cat":"반찬","emoji":"🌿","time":8,"kind":"무침","desc":"부추를 고추장과 참기름에 무친 반찬.","ings":["부추","고추장","참기름","마늘"]}
+,{"name":"상추겉절이","cat":"반찬","emoji":"🥬","time":10,"kind":"무침","desc":"상추를 양념에 버무린 아삭한 겉절이.","ings":["상추","고춧가루","마늘","액젓"]}
+,{"name":"치커리무침","cat":"반찬","emoji":"🥬","time":8,"kind":"무침","desc":"치커리를 초고추장에 무친 반찬.","ings":["치커리","고추장","식초","설탕"]}
+,{"name":"연근조림","cat":"반찬","emoji":"🥕","time":25,"kind":"조림","desc":"연근을 간장 양념에 조린 아삭한 반찬.","ings":["연근","간장","설탕","식초"]}
+,{"name":"브로콜리무침","cat":"반찬","emoji":"🥦","time":12,"kind":"무침","desc":"데친 브로콜리를 초장에 무친 반찬.","ings":["브로콜리","고추장","식초","마늘"]}
+,{"name":"양배추무침","cat":"반찬","emoji":"🥬","time":10,"kind":"무침","desc":"양배추를 고춧가루와 식초에 무친 반찬.","ings":["양배추","고춧가루","식초","마늘"]}
+,{"name":"깻잎무침","cat":"반찬","emoji":"🌿","time":8,"kind":"무침","desc":"깻잎에 양념을 넣어 향긋하게 무친 반찬.","ings":["깻잎","고추장","참기름","마늘"]}
+,{"name":"열무겉절이","cat":"반찬","emoji":"🥬","time":12,"kind":"무침","desc":"열무를 양념에 무쳐 바로 먹는 겉절이.","ings":["열무","고춧가루","마늘","액젓"]}
+,{"name":"오이소박이","cat":"반찬","emoji":"🥒","time":15,"kind":"무침","desc":"오이를 소금에 절여 양념에 무친 반찬.","ings":["오이","고춧가루","마늘","액젓"]}
+,{"name":"무초절임","cat":"반찬","emoji":"🥕","time":10,"kind":"무침","desc":"무를 식초에 절여 상큼하게 만든 반찬.","ings":["무","식초","설탕","소금"]}
+,{"name":"우엉조림","cat":"반찬","emoji":"🥕","time":25,"kind":"조림","desc":"우엉을 간장 양념에 조린 아삭한 반찬.","ings":["우엉","간장","설탕","참기름"]}
+,{"name":"표고버섯조림","cat":"반찬","emoji":"🍄","time":20,"kind":"조림","desc":"표고버섯을 간장에 조린 구수한 반찬.","ings":["표고버섯","간장","설탕","대파"]}
+,{"name":"마늘종볶음","cat":"반찬","emoji":"🧄","time":12,"kind":"볶음","desc":"마늘종을 간장에 볶아 매콤하게 만든 반찬.","ings":["마늘종","간장","고춧가루","참기름"]}
+,{"name":"시래기나물","cat":"반찬","emoji":"🥬","time":20,"kind":"무침","desc":"불린 시래기를 볶아 무친 구수한 나물.","ings":["시래기","간장","참기름","마늘"]}
+,{"name":"더덕무침","cat":"반찬","emoji":"🥕","time":15,"kind":"무침","desc":"쓴맛을 제거한 더덕을 고춧가루에 무친 반찬.","ings":["더덕","고춧가루","참기름","설탕"]}
+,{"name":"고구마줄기무침","cat":"반찬","emoji":"🌿","time":15,"kind":"무침","desc":"고구마줄기를 볶아 무친 반찬.","ings":["고구마줄기","고추장","참기름","마늘"]}
+];
 const colors=['#f3d8c5','#f4e8c7','#e8dfbf','#e8d8c5','#e9dfc9','#e8c8b7','#dce8ce','#f0dfb7'];
 const ingredientNames=raw.map((r,i)=>r.ings);
 const extras={
@@ -170,12 +260,12 @@ function makeSteps(r){
  ];
 }
 function makeTip(r){let t=r.kind;if(t==='볶음밥')return '밥은 고슬고슬한 찬밥을 쓰면 덩어리가 덜 생겨요. 팬에 밥을 넣은 뒤 주걱으로 눌러 펴며 볶아보세요.';if(t==='파스타'||t==='면')return '면수는 한 번에 많이 넣지 말고 한 숟가락씩 더해 소스 농도를 조절하세요.';if(t==='찌개'||t==='국')return '국물 간은 처음부터 세게 하지 말고 마지막에 맞추세요. 끓이는 동안 수분이 줄어 간이 진해질 수 있어요.';if(t==='베이킹'||t==='팬케이크'||t==='토스트')return '불이 너무 세면 겉만 빨리 익을 수 있어요. 약불에서 천천히 익히고 가운데까지 익었는지 확인하세요.';if(t==='샐러드'||t==='냉채')return '채소의 물기를 충분히 제거해야 소스가 묽어지지 않고 재료에 잘 붙어요.';return '재료의 크기를 비슷하게 썰면 익는 시간이 일정해져요. 양념은 조금씩 넣으며 입맛에 맞게 조절하세요.'}
-let category='전체',filter='전체',fav=JSON.parse(localStorage.getItem('mukzip100')||'[]'),favMode=false;
-const cats=[['전체','🍽️'],['한식','🍚'],['일식','🍣'],['중식','🥟'],['양식','🍝'],['디저트','🍰']];
+let category='전체',filter='전체',fav=SafeStorage.get('mukzip100',[]),favMode=false;
+const cats=[['전체','🍽️'],['한식','🍚'],['일식','🍣'],['중식','🥟'],['양식','🍝'],['디저트','🍰'],['반찬','🥬']];
 document.getElementById('cats').innerHTML=cats.map(([c,e])=>`<button class="cat ${c==='전체'?'active':''}" onclick="setCat('${c}',this)"><b>${e}</b>${c}</button>`).join('');
 function toast(s){let x=document.getElementById('toast');x.textContent=s;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),1700)}
 function isFav(id){return fav.includes(id)}
-function toggleFav(id,e){if(e)e.stopPropagation();fav=isFav(id)?fav.filter(x=>x!==id):[...fav,id];localStorage.setItem('mukzip100',JSON.stringify(fav));render();toast(isFav(id)?'즐겨찾기에 저장했어요 💚':'저장을 해제했어요')}
+function toggleFav(id,e){if(e)e.stopPropagation();fav=isFav(id)?fav.filter(x=>x!==id):[...fav,id];SafeStorage.set('mukzip100',fav);render();toast(isFav(id)?'즐겨찾기에 저장했어요 💚':'저장을 해제했어요')}
 function setCat(c,el){category=c;favMode=false;document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));el.classList.add('active');document.getElementById('heading').textContent=c==='전체'?'전체 레시피':c+' 레시피';render()}
 function setFilter(f,el){filter=f;document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));el.classList.add('active');favMode=f==='저장';render()}
 function favoritesOnly(){favMode=true;filter='저장';document.getElementById('heading').textContent='내가 저장한 레시피';render();document.getElementById('recipes').scrollIntoView({behavior:'smooth'})}
@@ -222,4 +312,130 @@ function scaleQty(n){
 }
 function closeModal(){document.getElementById('modalbg').classList.remove('show');document.body.style.overflow=''}
 render();
+
+// ===== 추가 기능 =====
+const substitutions = {
+  "돼지고기": ["닭고기", "소고기", "두부 (채식)"],
+  "소고기": ["돼지고기", "닭고기", "버섯 (채식)"],
+  "닭고기": ["돼지고기", "두부", "버섯"],
+  "두부": ["순두부", "계란", "버섯"],
+  "달걀": ["두부", "바나나 (베이킹)", "사과소스 (베이킹)"],
+  "우유": ["두유", "오트밀크", "요거트"],
+  "버터": ["올리브유", "참기름", "코코넛오일"],
+  "설탕": ["올리고당", "꿀", "스테비아"],
+  "고춧가루": ["고추장", "파프리카가루", "칠리가루"],
+  "간장": ["국간장", "굴소스", "미소된장"],
+  "김치": ["배추겉절이", "오이무침", "무생채"],
+  "시금치": ["취나물", "미나리", "부추"],
+  "콩나물": ["숙주", "무순", "새싹채소"],
+  "감자": ["고구마", "단호박", "연근"],
+  "양파": ["대파", "쪽파", "마늘"],
+  "마늘": ["다진마늘", "양파", "생강"],
+  "멸치": ["다시마", "버섯가루", "표고버섯"],
+  "참기름": ["들기름", "올리브유", "식용유"]
+};
+
+let notes = SafeStorage.get('mukzip_notes',{});
+let weeklyPlan = null;
+try { weeklyPlan = SafeStorage.get('mukzip_plan', null); } catch(e) { weeklyPlan = null; }
+
+function randomPick(){
+  let pool = recipes.filter(r => category==='전체' || r.cat===category);
+  if(filter==='빠른요리') pool = pool.filter(r=>r.time<=20);
+  if(filter==='쉬운요리') pool = pool.filter(r=>r.time<=20);
+  if(pool.length===0) {toast('조건에 맞는 레시피가 없어요'); return;}
+  const pick = pool[Math.floor(Math.random()*pool.length)];
+  openRecipe(pick.id);
+  toast(pick.name + ' 추천! 🎲');
+}
+
+function saveNote(id){
+  const el = document.getElementById('noteInput');
+  if(!el) return;
+  notes[id] = el.value;
+  SafeStorage.set('mukzip_notes', notes);
+  toast('노트가 저장되었어요 📝');
+  renderGlobalNotes();
+}
+
+function renderGlobalNotes(){
+  const el = document.getElementById('globalNotes');
+  if(!el) return;
+  const list = Object.entries(notes).filter(([k,v])=>v && v.trim()).map(([id,text])=>{
+    const r = recipes.find(x=>x.id==id);
+    return r ? `<div style="background:white;border-radius:12px;padding:12px;margin:8px 0;font-size:12px"><b>${r.name}</b><br>${text}</div>` : '';
+  }).join('') || '<p style="color:#777">아직 저장된 노트가 없어요. 레시피에서 메모를 남겨보세요.</p>';
+  el.innerHTML = list;
+}
+
+function generateWeeklyPlan(){
+  const days = ['월','화','수','목','금','토','일'];
+  const mains = recipes.filter(r => ['한식','일식','중식','양식'].includes(r.cat) && r.time <= 45 && r.kind !== '디저트');
+  const sides = recipes.filter(r => r.cat === '반찬');
+  const soups = recipes.filter(r => r.kind === '국' || r.kind === '찌개');
+  const plan = days.map(day => {
+    const main = mains[Math.floor(Math.random()*mains.length)] || recipes[0];
+    const side1 = sides[Math.floor(Math.random()*sides.length)] || recipes[0];
+    const side2 = sides[Math.floor(Math.random()*sides.length)] || recipes[0];
+    const soup = soups[Math.floor(Math.random()*soups.length)] || main;
+    return {day, meals: [
+      {type:'아침', name: soup.name, emoji: soup.emoji},
+      {type:'점심', name: main.name, emoji: main.emoji},
+      {type:'저녁', name: main.name, emoji: main.emoji, sides: [side1.name, side2.name]}
+    ]};
+  });
+  weeklyPlan = plan;
+  SafeStorage.set('mukzip_plan', plan);
+  renderPlan(plan);
+  toast('건강한 주간 식단이 생성되었어요! 📅');
+}
+
+function renderPlan(plan){
+  const el = document.getElementById('plannerResult');
+  if(!el) return;
+  el.style.display = 'block';
+  el.innerHTML = `<h3 style="margin:0 0 12px">이번 주 추천 식단</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px">${plan.map(d=>`
+    <div style="background:#faf8f5;border:1px solid #e9e8e0;border-radius:12px;padding:10px;font-size:11px"><h4 style="margin:0 0 8px">${d.day}</h4>
+      ${d.meals.map(m=>`<div style="margin:6px 0;padding:6px;background:white;border-radius:8px;font-size:10px"><b>${m.type}</b> ${m.emoji||''} ${m.name}${m.sides? '<br><small>반찬: '+m.sides.join(', ')+'</small>':''}</div>`).join('')}
+    </div>`).join('')}</div>
+  <p style="font-size:11px;color:#777;margin-top:12px">채소·단백질·국물 요리를 균형 있게 배치했어요. 취향에 맞게 조정하세요.</p>`;
+}
+
+// openRecipe 함수를 확장하여 노트와 대체재료 추가
+const originalOpenRecipe = openRecipe;
+openRecipe = function(id){
+  originalOpenRecipe(id);
+  // 추가 콘텐츠 삽입
+  setTimeout(() => {
+    const mcontent = document.querySelector('.mcontent');
+    if(!mcontent) return;
+    const r = recipes.find(x=>x.id===id);
+    if(!r) return;
+    // 대체 재료
+    const subHtml = r.ings.map(x => {
+      const subs = substitutions[x.name];
+      return subs ? `<div><b>${x.name}</b> → ${subs.join(', ')}</div>` : '';
+    }).filter(Boolean).join('') || '<div>대체 가능한 재료 정보가 없어요.</div>';
+    const subDiv = document.createElement('div');
+    subDiv.className = 'sub-list';
+    subDiv.style.cssText = 'font-size:11px;color:#59634b;background:#edf0e5;padding:10px;border-radius:10px;margin:10px 0';
+    subDiv.innerHTML = `<b>🔄 재료 대체 가능</b><br>${subHtml}`;
+    const nutrition = document.getElementById('nutritionPanel');
+    if(nutrition) nutrition.after(subDiv);
+
+    // 노트
+    const noteVal = notes[id] || '';
+    const noteSection = document.createElement('div');
+    noteSection.innerHTML = `<h3 style="margin-top:20px">📝 요리 노트</h3>
+      <textarea id="noteInput" class="notes-area" style="width:100%;min-height:80px;border:1px solid #e9e8e0;border-radius:10px;padding:10px;font-size:12px;margin-top:8px" placeholder="이 요리에 대한 메모를 남겨보세요...">${noteVal}</textarea>
+      <button onclick="saveNote(${id})" style="margin-top:8px;border:0;border-radius:9px;padding:11px 14px;font-size:10px;font-weight:900;background:#e8e9e0">노트 저장</button>`;
+    mcontent.appendChild(noteSection);
+  }, 50);
+};
+
+// 초기화 시 노트와 식단 렌더
+setTimeout(() => {
+  renderGlobalNotes();
+  if(weeklyPlan) renderPlan(weeklyPlan);
+}, 100);
 </script></body></html>
