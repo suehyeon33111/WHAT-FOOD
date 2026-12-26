@@ -19,6 +19,18 @@ footer{background:#20231d;color:white;padding:30px 0;margin-top:20px}footer p{fo
 .nutrition-grid b{font-size:17px}.nutrition-grid .kcal strong{font-size:24px;color:#bb673d}
 .nutrition p{line-height:1.5;margin:10px 0 0}
 @media(max-width:520px){.nutrition-grid{grid-template-columns:repeat(3,1fr)}.nutrition-grid .kcal{grid-column:1/-1}}
+
+.nutrition-total{display:flex;align-items:baseline;gap:6px;margin:8px 0 14px}
+.nutrition-total strong{font-size:32px;color:#bb673d}.nutrition-total>span{font-weight:700}
+.nutrition-total small{margin-left:auto;color:#777;font-size:12px}
+.nutrition-grid em{font-style:normal;font-size:10px;color:#888}
+.daily-title{font-weight:700;font-size:13px;margin:18px 0 10px}
+.daily-row{display:grid;grid-template-columns:1fr;gap:5px;margin:10px 0}
+.daily-label{display:flex;justify-content:space-between;gap:10px;font-size:12px}
+.daily-label span{font-weight:600}.daily-label small{font-weight:400;color:#888}
+.daily-track{height:8px;background:#e9e5df;border-radius:99px;overflow:hidden}
+.daily-track i{display:block;height:100%;background:#c9855e;border-radius:99px}
+.daily-percent{text-align:right;font-size:11px;color:#777}
 </style></head><body>
 <header><div class="wrap head"><div class="brand"><span class="mark">🥬</span>MUKZIP</div><nav class="nav"><a href="#recipes">레시피</a><a href="#categories">카테고리</a><a href="#guide">조리 가이드</a></nav><button onclick="favoritesOnly()">♡ 저장한 레시피</button></div></header>
 <main><section class="wrap hero"><div><div class="eyebrow">THE RECIPE LIBRARY · 100 DISHES</div><h1>오늘 뭐 먹지?<br><em>100가지 맛의 발견.</em></h1><p>한식부터 디저트까지, 메뉴를 고르고 재료를 확인하고<br>순서대로 따라 하면 나만의 한 끼가 완성돼요.</p><div class="search"><input id="query" placeholder="음식 이름, 재료, 카테고리 검색" onkeydown="if(event.key==='Enter')render()"><button onclick="render()">레시피 검색 ↗</button></div></div><div class="hero-art"><span class="sticker a">100 RECIPES ✦</span><div class="dish">🍛</div><span class="sticker b">COOK SOMETHING GOOD</span></div></section>
@@ -71,7 +83,18 @@ const nutri={
 };
 function grams(v,u){return ({g:v,ml:v,개:v*100,쪽:v*5,대:v*35,포기:v*70,모:v*300,봉:v*200,장:v*25,캔:v*100,공기:v*210,마리:v*150,큰술:v*15,작은술:v*5})[u]??v*10}
 function nutritionFor(r,s){let t=[0,0,0,0];r.ings.forEach(x=>{let n=nutri[x.name];if(n){let g=grams(x.v*s/2,x.u);n.forEach((v,i)=>t[i]+=v*g/100)}});return t.map(Math.round)}
-function nutritionHTML(r,s){let n=nutritionFor(r,s).map(v=>Math.round(v/s));return `<section class="nutrition"><div class="nutrition-title"><b>🥗 영양정보</b><small>${s}인분 기준 · 아래 수치는 1인분당</small></div><div class="nutrition-grid"><div class="kcal"><strong>${n[0]}</strong><small>kcal</small></div><div><b>${n[1]}g</b><small>탄수화물</small></div><div><b>${n[2]}g</b><small>단백질</small></div><div><b>${n[3]}g</b><small>지방</small></div></div><p>재료별 대표 영양성분으로 계산한 추정치예요. 실제 제품·재료·조리법에 따라 달라질 수 있어요.</p></section>`}
+function nutritionHTML(r,s){
+ const total=nutritionFor(r,s);
+ const per=total.map(v=>Math.round(v/s));
+ const refs=[2000,324,55,54];
+ const names=['열량','탄수화물','단백질','지방'];
+ const units=['kcal','g','g','g'];
+ const rows=names.map((name,i)=>{
+  const pct=Math.round(total[i]/refs[i]*100);
+  return `<div class="daily-row"><div class="daily-label"><b>${name}</b><span>${total[i]}${units[i]} <small>(1인분 ${per[i]}${units[i]})</small></span></div><div class="daily-track"><i style="width:${Math.min(pct,100)}%"></i></div><div class="daily-percent">1일 기준 ${pct}%</div></div>`;
+ }).join('');
+ return `<section class="nutrition"><div class="nutrition-title"><b>🥗 영양정보</b><small>선택한 ${s}인분 전체 기준</small></div><div class="nutrition-total"><strong>${total[0].toLocaleString('ko-KR')}</strong><span>kcal</span><small>1인분 약 ${per[0].toLocaleString('ko-KR')} kcal</small></div><div class="nutrition-grid"><div><b>${total[1]}g</b><small>탄수화물</small><em>1인분 ${per[1]}g</em></div><div><b>${total[2]}g</b><small>단백질</small><em>1인분 ${per[2]}g</em></div><div><b>${total[3]}g</b><small>지방</small><em>1인분 ${per[3]}g</em></div></div><div class="daily-title">📊 1일 영양성분 기준치 대비</div>${rows}<p>기준값: 열량 2,000kcal, 탄수화물 324g, 단백질 55g, 지방 54g. 선택한 전체 인분의 추정량으로 계산했어요. 실제 값은 재료·제품·조리법에 따라 달라질 수 있으며, 1일 기준치는 일반적인 식품 표시 참고값으로 개인별 필요량이나 청소년의 영양 필요량과는 다를 수 있어요.</p></section>`;
+}
 
 function renderIngredients(r,scale){
  return r.ings.map((x,i)=>`<div class="ing"><input type="checkbox" id="i${i}"><label for="i${i}">${x.name}</label><small>${qtyText(x,scale)}</small></div>`).join('');
